@@ -1,0 +1,33 @@
+# Informatique appliquée — S5 (ENSM Génie Maritime)
+
+Cours de **premières années**, 8 h en **4 blocs de 2 h**, en **binômes**. Aucun prérequis :
+ni ligne de commande, ni Python. On apprend à travailler dans un environnement Linux (WSL),
+à lire des données avec Python, et à en tirer une figure propre — sur un exemple maritime
+simple : un relevé d'**essais de vitesse** d'un navire.
+
+## Par où commencer
+
+| Vous êtes… | Lisez |
+|---|---|
+| étudiant, avant le 1er cours | [`docs/00_PRE-VOL_Installation.md`](docs/00_PRE-VOL_Installation.md) puis lancez `python3 scripts/verifie_mon_install.py` |
+| étudiant, ça bloque | [`docs/00b_CA_NA_PAS_MARCHE.md`](docs/00b_CA_NA_PAS_MARCHE.md) |
+| enseignant / curieux | [`docs/01_PROGRAMME.md`](docs/01_PROGRAMME.md) |
+
+## Structure
+
+```
+Informatique-Appliquee-S5/
+├── docs/     — 00 pré-vol · 00b dépannage · 01 programme · 02–05 guides par bloc
+├── scripts/  — verifie_mon_install.py (vérification d'environnement, une ligne)
+└── data/     — essais_vitesse.csv (18 points V/P) + notice
+```
+
+## Fil conducteur
+
+`data/essais_vitesse.csv` : vitesse `V` (nœuds), puissance `P` (kW). On fait apparaître
+la **loi en cube** $P \approx k\,V^3$ (aller 2× plus vite ≈ 8× plus de puissance).
+
+## Rien de sensible
+
+Dépôt **public**. Aucune donnée nominative, aucun extrait sous droits. Les données
+d'essais sont pédagogiques (navire fictif).

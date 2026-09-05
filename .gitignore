@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sorties produites pendant le cours (les étudiants les régénèrent)
+*.png
+!docs/**/*.png
+Results/
+sortie/
+
+# Éditeurs / OS
+.vscode/
+.idea/
+*.Zone.Identifier
+.DS_Store
+
+# Ne jamais committer de travail d'étudiant nominatif
+rendus/
+copies/
