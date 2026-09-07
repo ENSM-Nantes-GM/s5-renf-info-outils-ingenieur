@@ -20,6 +20,16 @@ sortie/
 rendus/
 copies/
 
+# Noyau de supports ENSM (gabarit PPTX, reference-doc DOCX, identité, générateurs) --
+# copie locale synchronisée depuis ENSM-Enseignement (audit charte, option b, 07/09) --
+# jamais versionnée ici : voir _Setup/SYNCHRONISER.md une fois synchronisé.
+/_Setup/
+
+# Decks de séance générés par la chaîne produire-supports -- régénérables depuis
+# Seances/S<NN>_Slides.md + Seances/generer_pptx_S<NN>.py (suivis, eux).
+Seances/*.pptx
+Seances/*.docx
+
 # Versant enseignant — domicile unique et ignoré.
 # Critère : un fichier est public si un étudiant s'en sert. Tout ce qui n'est pas
 # destiné aux étudiants (journal de construction, corrigés B1-B4, préparation
