@@ -1,9 +1,10 @@
 # Informatique appliquée — S5 (ENSM Génie Maritime)
 
-Cours de **premières années**, 8 h en **4 blocs de 2 h**, en **binômes**. Aucun prérequis :
-ni ligne de commande, ni Python. On apprend à travailler dans un environnement Linux (WSL),
-à lire des données avec Python, et à en tirer une figure propre — sur un exemple maritime
-simple : un relevé d'**essais de vitesse** d'un navire.
+Cours de **premières années**, 8 h en **4 blocs de 2 h**, en **binômes**, sur machines de
+l'école. Aucun prérequis : ni ligne de commande, ni Python. On apprend à travailler dans un
+environnement Linux (WSL), à lire des données avec Python, à en tirer une figure propre, et
+à ouvrir un jeu de données 3D dans ParaView — sur un exemple maritime simple : un relevé
+d'**essais de vitesse** d'un navire.
 
 ## Par où commencer
 
@@ -17,7 +18,8 @@ simple : un relevé d'**essais de vitesse** d'un navire.
 
 ```
 Informatique-Appliquee-S5/
-├── docs/     — 00 pré-vol · 00b dépannage · 01 programme · 02–05 guides par bloc
+├── docs/     — 00 pré-vol · 00b dépannage · 01 programme
+│             · 02 bloc 1 (environnement) · 03 bloc 2 (shell) · 04 bloc 3 (python/tracé) · 05 bloc 4 (ParaView)
 ├── scripts/  — verifie_mon_install.py (vérification d'environnement, une ligne)
 └── data/     — essais_vitesse.csv (18 points V/P) + notice
 ```

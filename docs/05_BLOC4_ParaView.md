@@ -1,8 +1,12 @@
-# Bloc 4 — Consolidation + démonstration ParaView (2 h)
+# Bloc 4 — TP ParaView (2 h)
 
 **Binômes.**
 
-> 🟡 Guide en cours de rédaction — trame ci-dessous.
+> 🟡 **À réécrire entièrement (LOT 5).** Ce fichier date de l'ancien découpage (démo de
+> 30 min, non évaluée, en fin de bloc 4). Le nouveau découpage en fait un **TP complet de
+> visualisation de données** (ouvrir, regarder, filtrer, exporter — pas d'interprétation
+> d'écoulement). La trame ci-dessous est laissée telle quelle jusqu'à la rédaction LOT 5 ;
+> elle ne reflète plus l'objectif du bloc.
 
 ---
 

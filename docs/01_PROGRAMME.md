@@ -1,8 +1,14 @@
 # Programme — Informatique appliquée (S5)
 
-**8 h, en 4 blocs de 2 h, en binômes.** Public : premières années, aucun prérequis
-(ni ligne de commande, ni Python). Installation faite **en devoir entre les blocs**
-(voir `00_PRE-VOL_Installation.md`).
+**8 h, en 4 blocs de 2 h, en binômes, sur machines de l'école (droits administrateur
+disponibles).** Public : premières années, aucun prérequis (ni ligne de commande, ni
+Python).
+
+> **Découpage du 07/09.** L'installation (bloc 1) se fait **en séance**, scriptée — le
+> pré-vol maison (`00_PRE-VOL_Installation.md`) devient un support de préparation en plus
+> de la séance, pas un substitut. Le bloc 4 devient un **TP** de visualisation ParaView, pas
+> une démonstration de 30 min. Ces deux points sont des propositions de l'accompagnement
+> pédagogique, pas des décisions arrêtées — voir « Points ouverts » ci-dessous.
 
 ## Fil conducteur
 
@@ -15,67 +21,78 @@ le S7 sans rien en supposer.
 
 ---
 
-## Bloc 1 — Environnement et shell (2 h)
+## Bloc 1 — Environnement (WSL, Ubuntu 24.04, VS Code) (2 h)
 
-**Objectif** : être à l'aise dans le terminal et comprendre où sont les fichiers.
+**Objectif** : à la fin des 2 h, chaque binôme a une machine qui marche et sait où vivent
+ses fichiers.
 
-- Rattrapage des installations en retard (binômes : on avance sur la machine qui marche).
-- Windows ↔ Linux : où vivent les fichiers, `\\wsl$\...`, pourquoi on travaille dans `/home/`.
+- Installation **scriptée** : WSL + Ubuntu 24.04, VS Code + extension WSL, Python et les
+  3 bibliothèques (numpy, matplotlib, pandas) — un script unique, idempotent.
+- Redémarrage obligatoire après `wsl --install` : prévu dans le minutage, pas subi.
+- Windows ↔ Linux : où vivent les fichiers, pourquoi on travaille dans `/home/`.
+- Porte de sortie de la séance : `scripts/verifie_mon_install.py` doit passer.
+
+**Livrable** : bloc de vérification d'environnement, sans `[ MANQUE ]`.
+
+→ `docs/02_BLOC1_Environnement.md`
+
+---
+
+## Bloc 2 — TP commandes Unix (2 h)
+
+**Objectif** : savoir se déplacer dans un terminal Linux et retrouver une information
+dans un fichier de données.
+
 - Se déplacer et regarder : `pwd`, `ls`, `cd`, `tree`, `cat`, `less`, `head`, `tail`.
 - Chercher : `grep`, `find`, complétion avec `Tab`, historique avec `↑`.
 - Ouvrir le dépôt dans VS Code (`code .`), terminal intégré.
+- Une progression de tâches sur `data/essais_vitesse.csv` : chaque commande sert à obtenir
+  un résultat qu'on ne pouvait pas obtenir autrement.
 
-**Livrable** : retrouver une valeur précise dans un fichier texte (ex. la puissance à
-13 nœuds dans `data/essais_vitesse.csv`) et expliquer la commande utilisée.
+**Livrable** : une valeur retrouvée dans `data/essais_vitesse.csv`, la commande exacte qui
+l'a produite, et une phrase expliquant ce qu'elle fait. Vérifiable sans l'enseignant.
 
-→ `docs/02_BLOC1_Shell.md`
-
----
-
-## Bloc 2 — Python, les bases utiles (2 h)
-
-**Objectif** : lire un fichier de données, boucler dessus, calculer.
-
-- Lancer Python : `python3`, un script `.py`, l'exécuter depuis le terminal.
-- Variables, nombres, listes, `for`, `if`.
-- Lire `data/essais_vitesse.csv` (d'abord à la main avec `open()`, puis avec `pandas`).
-- Calculer : moyenne, minimum/maximum, le rapport $P/V^3$ pour chaque ligne.
-
-**Livrable** : un script qui affiche la **puissance moyenne**, la **vitesse maximale**
-de l'essai, et constate que $P/V^3$ est à peu près **constant**.
-
-→ `docs/03_BLOC2_Python.md`
+→ `docs/03_BLOC2_Shell.md`
 
 ---
 
-## Bloc 3 — Tracé et post-traitement (2 h)
+## Bloc 3 — TP Python de post-traitement (2 h)
 
-**Objectif** : produire une figure propre et lisible.
+**Objectif** : lire le fichier de données, calculer, tracer une figure propre, et faire
+apparaître la loi en cube — par le calcul et par le graphe.
 
-- `matplotlib` : `plot`, points vs courbe, `xlabel`, `ylabel`, `title`, `legend`, `grid`.
-- Superposer les points mesurés et le modèle $k\,V^3$ ajusté.
-- Échelle log-log : la loi en cube devient une **droite de pente 3**.
-- Exporter en PNG propre (`savefig`, `dpi`, taille).
+- Variables, listes, `for`, `if` ; lire `data/essais_vitesse.csv` (`open()` puis `pandas`).
+- Calculer : moyenne, extremum, le rapport $P/V^3$.
+- `matplotlib` : points vs courbe, axes légendés, export PNG.
+- Échelle log-log : la loi en cube devient une droite de pente 3 — **produite par eux**.
 
-**Livrable** : une figure `P(V)` légendée, avec points de mesure + modèle cube, exportée
-en PNG, plus une phrase de commentaire.
+> **Point dur** (signalé au LOT 1, à instruire) : ce bloc fusionne les bases Python *et*
+> le post-traitement dans 2 h, pour un public sans aucun prérequis — c'est le vrai risque
+> du nouveau découpage. Deux leviers possibles, à trancher par l'enseignant : un script à
+> trous plutôt qu'une page blanche pour `scripts/analyse_essais.py` / `scripts/trace_essais.py`,
+> et/ou du travail inter-blocs (préparation avant la séance).
 
-→ `docs/04_BLOC3_Trace.md`
+**Livrable** : script (moyenne, extremum, $P/V^3$) + figure `P(V)` légendée (points +
+modèle cube) exportée en PNG, avec commentaire.
+
+→ `docs/04_BLOC3_Python-Trace.md`
 
 ---
 
-## Bloc 4 — Consolidation + démonstration ParaView (2 h)
+## Bloc 4 — TP ParaView (2 h)
 
-**Objectif** : consolider, et donner un aperçu de la suite.
+**Objectif** : ouvrir, regarder, filtrer, exporter — pas d'interprétation d'écoulement, pas
+de vocabulaire CFD non défini. Manipuler, ne pas conclure.
 
-- 1 h 30 : reprise/finition des livrables, mini-quiz, aide entre binômes.
-- 30 min : **démonstration ParaView** par l'enseignant, sur des données préparées d'avance.
-  Cadrage explicite : *« voici ce que vous ferez en deuxième cycle »*. Ce n'est **pas** une
-  compétence évaluée — sans bagage CFD, ce ne serait que de l'appui sur des boutons.
+- Ouvrir un jeu de données 3D, se déplacer dans la vue (rotation, zoom).
+- Colorer un champ, filtrer (coupe, seuil), exporter une image ou un extrait.
+- Cadrage explicite : *« voici ce que vous ferez en deuxième cycle, une fois la mécanique
+  des fluides acquise »*.
 
-**Livrable** : les 3 livrables des blocs 1–3 réunis, au propre, dans le dépôt du binôme.
+**Livrable** : les 3 livrables des blocs 1–3 réunis au propre dans le dépôt du binôme, plus
+une capture de la manipulation ParaView.
 
-→ `docs/05_BLOC4_Consolidation.md`
+→ `docs/05_BLOC4_ParaView.md`
 
 ---
 
@@ -83,10 +100,21 @@ en PNG, plus une phrase de commentaire.
 
 | Livrable | Bloc | Poids indicatif |
 |---|---|---|
-| Bloc de vérification d'installation renvoyé (pré-vol) | avant B1 | présence |
-| Valeur retrouvée dans un fichier + commande expliquée | B1 | 25 % |
-| Script : moyenne + extremum + $P/V^3$ constant | B2 | 30 % |
-| Figure `P(V)` légendée et exportée + commentaire | B3 | 35 % |
-| Dépôt du binôme propre et à jour | B4 | 10 % |
+| Bloc de vérification d'installation, sans `[ MANQUE ]` | B1 | présence |
+| Valeur retrouvée dans un fichier + commande expliquée | B2 | 25 % |
+| Script : moyenne + extremum + $P/V^3$ constant | B3 | 25 % |
+| Figure `P(V)` légendée et exportée + commentaire | B3 | 25 % |
+| Dépôt du binôme propre et à jour + capture ParaView | B4 | 25 % |
 
 Travail en binôme : les deux noms sur chaque livrable, dépôt partagé.
+
+---
+
+## Points ouverts (décisions enseignant)
+
+1. Installation en séance (proposition) ou pré-vol maintenu strictement à la maison.
+2. TP ParaView de visualisation (proposition) ou démo de 30 min conservée.
+3. Bloc 3 : script à trous ou page blanche pour les deux exercices.
+
+Si l'enseignant tranche autrement sur 1 ou 2, seuls les blocs 1 et 4 changent — le reste
+du programme (blocs 2 et 3, fil conducteur, évaluation) tient.

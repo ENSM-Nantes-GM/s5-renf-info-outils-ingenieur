@@ -1,21 +1,14 @@
-# Bloc 1 — Environnement et shell (2 h)
+# Bloc 2 — TP commandes Unix (2 h)
 
 **Binômes.** Objectif : savoir se déplacer dans un terminal Linux et retrouver une
-information dans des fichiers. On ne code pas encore.
+information dans des fichiers. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
+
+> 🟡 Section TP à densifier — voir LOT 3 (progression de tâches sur le CSV réel,
+> livrable vérifiable sans l'enseignant).
 
 ---
 
-## 0 h 00 – 0 h 30 · On répare et on se repère
-
-### Rattrapage installations
-
-- Chaque binôme lance, sur **chaque** machine :
-  ```bash
-  cd ~/Informatique-Appliquee-S5
-  python3 scripts/verifie_mon_install.py
-  ```
-- Si une machine a des `[ MANQUE ]` : on suit `docs/00b_CA_NA_PAS_MARCHE.md` **pendant que
-  le binôme avance sur la machine qui marche**. Une machine en état suffit pour démarrer.
+## 0 h 00 – 0 h 15 · On se repère
 
 ### Windows ↔ Linux : où sont mes fichiers ?
 
@@ -27,7 +20,7 @@ information dans des fichiers. On ne code pas encore.
 
 ---
 
-## 0 h 30 – 1 h 15 · Se déplacer, lister, lire
+## 0 h 15 – 1 h 00 · Se déplacer, lister, lire
 
 Tapez, observez, recommencez. Le `Tab` complète les noms, la flèche `↑` rappelle la
 commande précédente.
@@ -59,7 +52,7 @@ commandes. L'explorateur de fichiers à gauche montre la même arborescence.
 
 ---
 
-## 1 h 15 – 2 h 00 · Chercher une information
+## 1 h 00 – 2 h 00 · Chercher une information
 
 | Commande | Ce qu'elle fait | Exemple |
 |---|---|---|
@@ -80,7 +73,7 @@ commandes. L'explorateur de fichiers à gauche montre la même arborescence.
 > Bonus : donnez la commande qui affiche **uniquement** la ligne des 13,0 nœuds **et** celle
 > des 16,0 nœuds, en une seule fois.
 
-Déposez la réponse dans un fichier `rendus/bloc1_<nom1>_<nom2>.md` **de votre dépôt de binôme**
+Déposez la réponse dans un fichier `rendus/bloc2_<nom1>_<nom2>.md` **de votre dépôt de binôme**
 (pas celui du cours).
 
 ---
