@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+MODÈLE documenté — générateur de support PPTX pour une séance (LOT 1, audit charte 07/09).
+
+Ce fichier n'est PAS destiné à être exécuté ici. C'est le point de départ à copier dans
+un cours, à renommer, et à adapter s'il le faut. Généralisé depuis
+`Cours/EGN-S9_Performances-Navire/Seances/generer_pptx_S00.py` (premier générateur à la
+charte, boucle 10) — la logique de remplissage des placeholders est identique et déjà
+éprouvée sur cinq séances/dispositions ; seule la résolution des chemins a été rendue
+indépendante de la profondeur du dépôt (voir ci-dessous).
+
+## Comment l'utiliser dans un nouveau cours
+
+1. Copier ce fichier dans `Seances/generer_pptx_S<NN>.py` de votre cours (ex.
+   `Seances/generer_pptx_S01.py`).
+2. Écrire `Seances/S<NN>_Slides.md` à côté (une diapo = un bloc, voir le format ci-dessous).
+3. Depuis la racine du dépôt du cours :
+   ```
+   pip install python-pptx pillow
+   python3 Seances/generer_pptx_S<NN>.py
+   ```
+   Produit `Seances/S<NN>.pptx` (16:9, notes de l'orateur). Renommez la constante `OUT`
+   ci-dessous si vous voulez un nom de sortie différent (ex. `S01_Introduction.pptx`).
+4. **Contrôle obligatoire** avant toute livraison :
+   `_Setup/verifier_deck.sh Seances/S<NN>.pptx` — rendu en images, à REGARDER, pas
+   seulement généré sans erreur (voir JOURNAL.md ENSM-Enseignement, débordements du 28/08).
+
+## Ce qui rend ce script portable (contrairement à generer_pptx_S00.py littéral)
+
+`generer_pptx_S00.py` suppose `_Setup/` trois niveaux au-dessus de son propre dossier
+(`Cours/<UE>/Seances/generer_pptx_S00.py` → `../../../_Setup`) : exact pour le monorepo
+`ENSM-Enseignement`, faux pour un dépôt de cours autonome où `Seances/` est à la racine
+(`Seances/generer_pptx_S01.py` → `../_Setup`, deux niveaux de moins). Ce modèle **remonte
+l'arborescence à la recherche d'un dossier `_Setup/`** contenant le gabarit, plutôt que de
+supposer une profondeur fixe — il fonctionne identiquement dans les deux structures, et
+dans toute structure intermédiaire. `Images/` reste résolu en `../Images` (sibling de
+`Seances/`), ce qui est déjà indépendant de la profondeur.
+
+## Contrat gabarit (inchangé) — treize dispositions, nommées EXACTEMENT ainsi
+    Couverture · Section · Accroche · Revelation · Figure · DeuxFigures · Tableau · Cloture ·
+    Corps · Rappel · FigureCommentee · Comparaison · Exemple
+Voir `_Setup/NOTE_GABARIT_PPTX.md` pour le détail des placeholders par disposition et
+`_Setup/specification/INVENTAIRE_DISPOSITIONS_ENSM.md` pour le mapping champ `.md` ↔
+disposition. Le format `S<NN>_Slides.md` (une diapo = `## Diapo <N> — <titre>` suivi de
+champs `**Disposition**`, `**Segment / timing**`, `**Contenu affiché**`, `**Figure(s)**`,
+`**Crédit**`, `**Notes d'orateur**`, terminé par `---`) est identique à celui déjà en
+usage — copier un `S00_Slides.md` existant comme gabarit de départ est le chemin le plus
+rapide plutôt que d'inventer le format à partir de ce docstring.
+"""
+import os
+import re
+import sys
+from pptx import Presentation
+from pptx.enum.shapes import PP_PLACEHOLDER
+from pptx.util import Pt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def _find_upwards(start, dirname, max_levels=6):
+    """Remonte depuis `start` à la recherche d'un dossier `dirname` (ex. `_Setup`) —
+    rend ce script indépendant de la profondeur du dépôt qui l'héberge."""
+    d = start
+    for _ in range(max_levels):
+        cand = os.path.join(d, dirname)
+        if os.path.isdir(cand):
+            return cand
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+    return None
+
+_SETUP_DIR = _find_upwards(HERE, "_Setup")
+if _SETUP_DIR is None:
+    sys.exit(f"_Setup/ introuvable en remontant depuis {HERE} — synchronisez le noyau "
+              f"d'abord (voir _Setup/SYNCHRONISER.md).")
+
+# --- À adapter : dérivé du nom de CE fichier une fois copié/renommé -----------------
+# generer_pptx_S01.py -> STEM "S01" -> S01_Slides.md en entrée, S01.pptx en sortie.
+# Renommez OUT ci-dessous si vous voulez un titre plus parlant (ex. "S01_Introduction.pptx").
+_SCRIPT_NAME = os.path.splitext(os.path.basename(__file__))[0]  # ex. "generer_pptx_S01"
+STEM = re.sub(r"^generer_pptx_", "", _SCRIPT_NAME) or "SEANCE"
+SLIDES_MD = os.path.join(HERE, f"{STEM}_Slides.md")
+OUT = os.path.join(HERE, f"{STEM}.pptx")
+IMG_DIR = os.path.join(HERE, "..", "Images")
+
+def _resolve_template():
+    """Le gabarit peut être .potx ou .pptx selon l'issue du repli content-type (E1,
+    _Setup/generer_gabarit_ENSM_cours.py) — chercher les deux plutôt que supposer l'extension."""
+    for name in ("TEMPLATE_ENSM_cours.potx", "TEMPLATE_ENSM_cours.pptx"):
+        p = os.path.join(_SETUP_DIR, name)
+        if os.path.isfile(p):
+            return p
+    return os.path.join(_SETUP_DIR, "TEMPLATE_ENSM_cours.potx")  # défaut pour le message d'erreur
+
+TEMPLATE = _resolve_template()
+
+FIELD_NAMES = ["Disposition", "Segment / timing", "Contenu affiché", "Figure(s)", "Crédit",
+               "Notes d'orateur", "Rappel", "Figure commentée", "Comparaison", "Exemple"]
+
+# ---- Parsing de <STEM>_Slides.md --------------------------------------------------------------------
+
+def parse_slides(path):
+    """Découpe le fichier Slides.md en une liste de dicts {title, disposition, body, figures,
+    credit, notes, ...}. Un bloc de diapo commence à '## Diapo <N> — <titre>' et se termine au
+    '---' suivant (ou à la fin)."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+
+    blocks = re.split(r"\n## Diapo \d+ — ", text)[1:]  # jette le préambule avant la 1re diapo
+    slides = []
+    field_re = re.compile(r"^\*\*(" + "|".join(re.escape(n) for n in FIELD_NAMES) + r")\*\*\s*:?\s*(.*)$")
+    for block in blocks:
+        lines = block.split("\n")
+        title = lines[0].strip()
+        fields = {n: [] for n in FIELD_NAMES}
+        current = None
+        for line in lines[1:]:
+            if line.strip() == "---":
+                break
+            m = field_re.match(line.strip())
+            if m:
+                current = m.group(1)
+                inline = m.group(2).strip()
+                if inline:
+                    fields[current].append(inline)
+                continue
+            if current:
+                fields[current].append(line)
+        slide = {
+            "title": title,
+            "disposition": "\n".join(fields["Disposition"]).strip(),
+            "timing": "\n".join(fields["Segment / timing"]).strip(),
+            "body": "\n".join(fields["Contenu affiché"]).strip("\n"),
+            "figures": _parse_figures("\n".join(fields["Figure(s)"])),
+            "credit": "\n".join(fields["Crédit"]).strip(),
+            "notes": "\n".join(fields["Notes d'orateur"]).strip("\n"),
+            "rappel": "\n".join(fields["Rappel"]).strip("\n"),
+            "figure_commentee": "\n".join(fields["Figure commentée"]).strip("\n"),
+            "comparaison": "\n".join(fields["Comparaison"]).strip("\n"),
+            "exemple": "\n".join(fields["Exemple"]).strip("\n"),
+        }
+        slides.append(slide)
+    return slides
+
+def _parse_figures(text):
+    """Extrait les chemins d'image depuis les lignes `FIG:... — Images/....png — description`."""
+    paths = []
+    for line in text.split("\n"):
+        m = re.search(r"`(Images/[^`]+\.png)`", line)
+        if m:
+            rel = m.group(1)
+            paths.append(os.path.normpath(os.path.join(HERE, "..", rel)))
+    return paths
+
+def _parse_comparaison(text):
+    """Découpe le champ `**Comparaison** :` en quatre textes (en-tête A, corps A, en-tête B, corps B)."""
+    a_head = a_body = b_head = b_body = ""
+    current = None
+    for line in text.split("\n"):
+        m = re.match(r"^([AB])\s*—\s*(.*)$", line.strip())
+        if m:
+            current = m.group(1)
+            if current == "A":
+                a_head = m.group(2).strip()
+            else:
+                b_head = m.group(2).strip()
+            continue
+        if current == "A":
+            a_body = (a_body + "\n" + line).strip("\n") if a_body else line
+        elif current == "B":
+            b_body = (b_body + "\n" + line).strip("\n") if b_body else line
+    return a_head, a_body.strip(), b_head, b_body.strip()
+
+def _parse_table(body_text):
+    """Parse un tableau Markdown en liste de lignes (chaque ligne = liste de cellules)."""
+    rows = []
+    for line in body_text.split("\n"):
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if all(re.fullmatch(r"-+", c) for c in cells):
+            continue  # ligne de séparation
+        rows.append(cells)
+    return rows
+
+# ---- Remplissage des placeholders -------------------------------------------------------------------
+
+def _find_layout(prs, name):
+    for layout in prs.slide_layouts:
+        if layout.name.strip().lower() == name.strip().lower():
+            return layout
+    return None
+
+def _placeholders_by_type(slide, ph_type):
+    return [ph for ph in slide.placeholders if ph.placeholder_format.type == ph_type]
+
+def _fill_text(ph, text):
+    ph.text_frame.text = text
+
+def _remove_placeholder(ph):
+    ph._element.getparent().remove(ph._element)
+
+def _fill_table(slide, ph, rows):
+    if not rows:
+        return
+    n_rows, n_cols = len(rows), max(len(r) for r in rows)
+    ph_height = ph.height
+    if hasattr(ph, "insert_table"):
+        table = ph.insert_table(rows=n_rows, cols=n_cols).table
+    else:
+        left, top, width, height = ph.left, ph.top, ph.width, ph.height
+        gframe = slide.shapes.add_table(n_rows, n_cols, left, top, width, height)
+        table = gframe.table
+        _remove_placeholder(ph)
+    for i, row in enumerate(rows):
+        for j in range(n_cols):
+            table.cell(i, j).text = row[j] if j < len(row) else ""
+
+    font_pt = 14 if n_rows <= 5 else 11 if n_rows <= 8 else 9
+    row_height = max(int(ph_height / n_rows), Pt(1))
+    for row in table.rows:
+        row.height = row_height
+        for cell in row.cells:
+            cell.margin_top = cell.margin_bottom = Pt(1)
+            cell.margin_left = cell.margin_right = Pt(3)
+            for para in cell.text_frame.paragraphs:
+                for run in para.runs:
+                    run.font.size = Pt(font_pt)
+
+def _fill_picture(slide, ph, path):
+    if hasattr(ph, "insert_picture"):
+        ph.insert_picture(path)
+        return
+    from PIL import Image
+    with Image.open(path) as im:
+        iw, ih = im.size
+    ratio = iw / ih
+    box_w, box_h = ph.width, ph.height
+    w, h = box_w, box_w / ratio
+    if h > box_h:
+        h, w = box_h, box_h * ratio
+    left = ph.left + (box_w - w) // 2
+    top = ph.top + (box_h - h) // 2
+    slide.shapes.add_picture(path, int(left), int(top), width=int(w), height=int(h))
+    _remove_placeholder(ph)
+
+def _notes(slide, text):
+    if text:
+        slide.notes_slide.notes_text_frame.text = text
+
+def build_slide(prs, s):
+    layout = _find_layout(prs, s["disposition"])
+    if layout is None:
+        sys.exit(f"Diapo « {s['title']} » : disposition « {s['disposition']} » absente du gabarit "
+                  f"{TEMPLATE}. Dispositions attendues : Couverture, Section, Accroche, Revelation, "
+                  f"Figure, DeuxFigures, Tableau, Cloture, Corps, Rappel, FigureCommentee, "
+                  f"Comparaison, Exemple (voir _Setup/NOTE_GABARIT_PPTX.md).")
+
+    slide = prs.slides.add_slide(layout)
+    titles = _placeholders_by_type(slide, PP_PLACEHOLDER.TITLE)
+    bodies = (_placeholders_by_type(slide, PP_PLACEHOLDER.BODY)
+              + _placeholders_by_type(slide, PP_PLACEHOLDER.SUBTITLE))
+    objects = _placeholders_by_type(slide, PP_PLACEHOLDER.OBJECT)
+    pictures = _placeholders_by_type(slide, PP_PLACEHOLDER.PICTURE) or list(objects)
+    tables = _placeholders_by_type(slide, PP_PLACEHOLDER.TABLE) or list(objects)
+
+    body_lines = [l for l in s["body"].split("\n") if l.strip() and not l.strip().startswith("|")]
+    disp_lower = s["disposition"].lower()
+
+    if disp_lower == "tableau":
+        if not tables:
+            sys.exit(f"Diapo « {s['title']} » (Tableau) : aucun placeholder TABLE ni CONTENU dans le "
+                      f"gabarit.")
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        _fill_table(slide, tables[0], _parse_table(s["body"]))
+    elif disp_lower == "rappel":
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        if bodies:
+            _fill_text(bodies[0], s["rappel"])
+        if len(bodies) > 1 and s["timing"]:
+            _fill_text(bodies[1], s["timing"])
+    elif disp_lower == "figurecommentee":
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        if bodies:
+            _fill_text(bodies[0], s["figure_commentee"])
+    elif disp_lower == "comparaison":
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        a_head, a_body, b_head, b_body = _parse_comparaison(s["comparaison"])
+        for ph, text in zip(bodies, [a_head, a_body, b_head, b_body]):
+            _fill_text(ph, text)
+    elif disp_lower == "exemple":
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        if bodies:
+            _fill_text(bodies[0], s["exemple"])
+    else:
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        if bodies and len(body_lines) > 1:
+            _fill_text(bodies[0], "\n".join(body_lines[1:]))
+
+    if s["figures"]:
+        if len(pictures) < len(s["figures"]):
+            sys.exit(f"Diapo « {s['title']} » : {len(s['figures'])} figure(s) déclarée(s) mais "
+                      f"{len(pictures)} placeholder(s) IMAGE/CONTENU dans le gabarit.")
+        for ph, path in zip(pictures, s["figures"]):
+            if not os.path.isfile(path):
+                sys.exit(f"Diapo « {s['title']} » : figure introuvable — {path}")
+            _fill_picture(slide, ph, path)
+
+    if s["credit"] and disp_lower not in ("rappel", "comparaison"):
+        body_ph_used_for_text = bool(bodies) and len(body_lines) > 1
+        if len(bodies) > 1:
+            credit_ph = bodies[1]
+        elif bodies and not body_ph_used_for_text:
+            credit_ph = bodies[0]
+        else:
+            credit_ph = None
+        if credit_ph is not None:
+            _fill_text(credit_ph, s["credit"])
+        else:
+            sys.exit(f"Diapo « {s['title']} » : crédit déclaré (« {s['credit']} ») mais aucun "
+                      f"placeholder CORPS/SOUS-TITRE disponible pour l'afficher dans le gabarit.")
+
+    _notes(slide, s["notes"])
+    return slide
+
+def build():
+    if not os.path.isfile(TEMPLATE):
+        sys.exit(
+            f"Gabarit introuvable : {TEMPLATE}\n"
+            "Synchronisez le noyau d'abord (voir _Setup/SYNCHRONISER.md)."
+        )
+    if not os.path.isfile(SLIDES_MD):
+        sys.exit(f"Source introuvable : {SLIDES_MD} — écrivez-la d'abord (une diapo par bloc).")
+    slides = parse_slides(SLIDES_MD)
+    prs = Presentation(TEMPLATE)  # dimensions (16:9) et placeholders portés par le gabarit lui-même —
+                                   # aucun calcul de position ici
+    for s in slides:
+        build_slide(prs, s)
+    prs.save(OUT)
+    print(f"OK -> {OUT}  ({len(slides)} diapositives, {prs.slide_width/914400:.3f}x"
+          f"{prs.slide_height/914400:.3f} in)")
+    print(f"Contrôle obligatoire : _Setup/verifier_deck.sh {OUT}")
+
+if __name__ == "__main__":
+    build()
