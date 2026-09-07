@@ -70,3 +70,8 @@ print(f"k (P/V^3 moyen)      : {k:.3f}")
 print(f"exposant mesuré      : {exposant:.3f}  (attendu ~ 3)")
 print(f"coût 11 -> 14 nœuds  : x{(14/11)**3:.2f} en puissance (modèle cube)")
 print(f"figure               : {out}")
+
+if abs(exposant - 3) < 0.3:
+    print("✅ exposant cohérent avec une loi en cube")
+else:
+    print("⚠️  exposant loin de 3 -- relisez le calcul de k et de l'échelle log-log")

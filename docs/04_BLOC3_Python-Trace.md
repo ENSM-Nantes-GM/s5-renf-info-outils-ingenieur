@@ -118,7 +118,10 @@ indiquée par le message.
 
 Une fois le script complet et lancé sans erreur, il produit
 `sortie/essais_vitesse.png` (deux panneaux : échelle normale + log-log) et affiche
-l'exposant mesuré dans le terminal.
+l'exposant mesuré dans le terminal, suivi d'une ligne `✅` ou `⚠️` : le script compare
+lui-même votre exposant à 3 (tolérance ±0,3) — un `⚠️` ne veut pas dire que le script a
+un bug, ça veut dire que **votre résultat**, lui, est à revérifier (calcul de `k` ou de
+l'échelle log-log).
 
 Exigences avant de rendre :
 - **regardez la figure** — ouvrez `sortie/essais_vitesse.png` dans VS Code, ne vous fiez
@@ -127,6 +130,14 @@ Exigences avant de rendre :
 - ajoutez 2 phrases de commentaire : la puissance croît-elle proportionnellement à la
   vitesse ? à son carré ? à son cube ? que coûte, en puissance, le passage de 11 à
   14 nœuds (le script l'affiche) ?
+- **comparez votre exposant mesuré avec un autre binôme.** Il doit être proche du leur
+  et de 3, mais pas forcément identique au chiffre près — c'est normal (bruit de mesure
+  sur les données), à distinguer d'un écart franc qui, lui, signale une erreur de calcul.
+
+**Pour les binômes en avance** : au lieu de fixer le modèle à $P = k\,V^3$, laissez
+l'exposant libre — ajustez $P = k\,V^n$ par régression sur les données en échelle log-log
+(`np.polyfit` vous donne déjà $n$ et $\ln k$ d'un coup) et calculez l'écart résiduel entre
+modèle et mesures. Est-ce que $n$ tombe plus près de 3 qu'avec le modèle imposé ?
 
 ---
 
