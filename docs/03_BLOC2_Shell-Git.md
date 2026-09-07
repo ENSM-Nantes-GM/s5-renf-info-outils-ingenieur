@@ -118,7 +118,7 @@ historique reste **local à votre machine**).
 |---|---|---|
 | `git status` | état du dépôt : rien à signaler, modifié, ajouté, non suivi | `git status` |
 | `git log --oneline` | historique des commits, un par ligne, du plus récent au plus ancien | `git log --oneline` |
-| `git show <hash>` | détail d'un commit précis : quels fichiers, quel changement | `git show a686b4e --stat` |
+| `git show <hash>` | détail d'un commit précis : quels fichiers, quel changement | `git show <hash> --stat` |
 | `git diff` | ce qui a changé mais n'est pas encore ajouté (`add`) | `git diff docs/01_PROGRAMME.md` |
 | `git add <fichier>` | prépare un fichier pour le prochain commit | `git add carnet_marie_paul.md` |
 | `git commit -m "message"` | enregistre un instantané des fichiers ajoutés | `git commit -m "premier essai"` |
