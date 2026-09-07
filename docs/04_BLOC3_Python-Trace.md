@@ -68,7 +68,7 @@ que vous n'avez pas fini, pas un bug.
 python3 scripts/analyse_essais.py
 ```
 
-**Livrable 1** (`rendus/bloc3_<nom1>_<nom2>.py` du dépôt de binôme, une fois complété) :
+**Livrable 1** (`rendus/bloc3_<nom1>_<nom2>.py` de votre clone du dépôt, une fois complété) :
 1. le script affiche **la puissance moyenne** et **la vitesse maximale** (+ sa puissance) ;
 2. le tableau de `P / V**3` s'affiche sans erreur ;
 3. **2–3 phrases** (dans un fichier `.md` à côté) : ce rapport est-il constant ? Qu'est-ce
@@ -123,7 +123,7 @@ l'exposant mesuré dans le terminal.
 Exigences avant de rendre :
 - **regardez la figure** — ouvrez `sortie/essais_vitesse.png` dans VS Code, ne vous fiez
   pas au seul « ça tourne sans erreur » ;
-- copiez-la dans `rendus/figure_bloc3_<nom1>_<nom2>.png` de votre dépôt de binôme ;
+- copiez-la dans `rendus/figure_bloc3_<nom1>_<nom2>.png` de votre clone du dépôt ;
 - ajoutez 2 phrases de commentaire : la puissance croît-elle proportionnellement à la
   vitesse ? à son carré ? à son cube ? que coûte, en puissance, le passage de 11 à
   14 nœuds (le script l'affiche) ?

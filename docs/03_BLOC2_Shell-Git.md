@@ -18,7 +18,7 @@ dépôt. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
 
 ---
 
-## 0 h 15 – 1 h 00 · Se déplacer, lister, lire
+## 0 h 15 – 0 h 50 · Se déplacer, lister, lire
 
 Tapez, observez, recommencez. Le `Tab` complète les noms, la flèche `↑` rappelle la
 commande précédente.
@@ -52,7 +52,13 @@ commandes. L'explorateur de fichiers à gauche montre la même arborescence.
 
 ---
 
-## 1 h 00 – 2 h 00 · TP — retrouver un résultat dans les essais de vitesse
+## 0 h 50 – 1 h 35 · TP — retrouver un résultat dans les essais de vitesse
+
+> **Q1 et Q2 sont le socle, à finir dans ce créneau. Q3 et le bonus sont pour qui a le
+> temps** — ne les sacrifiez pas en les bâclant, laissez-les plutôt pour la fin s'il en
+> reste, ou pour chez vous. *(Arbitrage de minutage : voir rapport de lot — 45 min pour
+> 3 questions + bonus est juste pour un public sans prérequis, Q1/Q2 restent le vrai
+> objectif du bloc.)*
 
 Nouvelles commandes pour ce TP :
 
@@ -67,10 +73,10 @@ Nouvelles commandes pour ce TP :
 | `sort -t, -k1,1n` | trie un CSV numériquement sur la 1re colonne | `sort -t, -k1,1n data/essais_vitesse.csv` |
 | `|` (tube) | envoie la sortie d'une commande dans une autre | `tail -n +2 fichier \| sort ...` |
 
-**Le TP (livrable)** — en binôme, répondez aux 3 questions ci-dessous dans
-`rendus/bloc2_<nom1>_<nom2>.md` **de votre dépôt de binôme** (pas celui du cours). Pour
-chaque question : **la valeur trouvée**, **la commande exacte** utilisée, et **une
-phrase** expliquant ce qu'elle fait.
+**Le TP (livrable : Q1 + Q2)** — en binôme, répondez aux questions ci-dessous dans
+`rendus/bloc2_<nom1>_<nom2>.md` **de votre clone du dépôt du cours** (dans `rendus/`,
+ignoré — voir module git plus bas). Pour chaque question : **la valeur trouvée**, **la
+commande exacte** utilisée, et **une phrase** expliquant ce qu'elle fait.
 
 > Chaque commande doit être une commande que vous avez **réellement tapée et exécutée**
 > — pas une commande recopiée d'ici sans l'avoir lancée.
@@ -83,7 +89,7 @@ l'en-tête n'est pas une mesure) ?
 **Question 2 — une valeur précise.**
 Quelle puissance a été relevée à **13,0 nœuds** ?
 
-**Question 3 — les extrêmes, sans les supposer.**
+**Question 3 (si le temps le permet) — les extrêmes, sans les supposer.**
 Sans regarder le fichier à l'œil pour deviner l'ordre des lignes, retrouvez la vitesse
 **minimale** et la vitesse **maximale** testées, chacune avec sa puissance. *Indice* :
 `sort -t, -k1,1n data/essais_vitesse.csv` trie le fichier par vitesse croissante — mais
@@ -96,10 +102,60 @@ puis corrigez.
 - `grep "13.0"` (sans le `^` ni la virgule) fonctionne très bien sur ce fichier — mais
   pourquoi n'est-ce **pas garanti en général** ? Sur quel genre de fichier ça casserait ?
 
-**Vérifiable sans l'enseignant** : les 3 valeurs sont fixes (elles sont dans le fichier).
-Deux binômes qui trouvent le même chiffre par deux commandes différentes — l'un avec
-`head`/`tail`, l'autre avec `sort` — se sont mutuellement validés : comparez vos réponses
-avec un autre binôme avant de rendre.
+**Vérifiable sans l'enseignant** : les valeurs sont fixes (elles sont dans le fichier).
+Deux binômes qui trouvent le même chiffre par deux commandes différentes — pour la
+question 3, l'un avec `head`/`tail`, l'autre avec `sort` — se sont mutuellement validés :
+comparez vos réponses avec un autre binôme avant de rendre.
+
+---
+
+## 1 h 35 – 2 h 00 · Git : premiers pas
+
+Vous travaillez depuis le début dans un **clone** du dépôt du cours — il n'y a pas de
+dépôt séparé « à vous ». Ce module regarde ce que git voit dans **ce clone-là**, sans
+rien envoyer nulle part (pas de compte à créer, pas de remote, pas de `push` : votre
+historique reste **local à votre machine**).
+
+| Commande | Ce qu'elle fait | Exemple |
+|---|---|---|
+| `git status` | état du dépôt : rien à signaler, modifié, ajouté, non suivi | `git status` |
+| `git log --oneline` | historique des commits, un par ligne, du plus récent au plus ancien | `git log --oneline` |
+| `git show <hash>` | détail d'un commit précis : quels fichiers, quel changement | `git show a686b4e --stat` |
+| `git diff` | ce qui a changé mais n'est pas encore ajouté (`add`) | `git diff docs/01_PROGRAMME.md` |
+| `git add <fichier>` | prépare un fichier pour le prochain commit | `git add carnet_marie_paul.md` |
+| `git commit -m "message"` | enregistre un instantané des fichiers ajoutés | `git commit -m "premier essai"` |
+| `cat .gitignore` | liste ce que git a pour consigne d'ignorer, et pourquoi (voir les commentaires) | `cat .gitignore` |
+
+**Exercice (livrable, vérifiable sans l'enseignant)** :
+
+1. `git log --oneline` — combien de commits contient l'historique du dépôt à ce jour ?
+   Notez ce nombre : **N**.
+2. Retrouvez, dans cet historique, le commit qui a renommé ce bloc en « Shell & Git »
+   (indice : `git log --oneline` puis lisez les messages — pas besoin de deviner, le
+   message le dit). Notez son identifiant court (les 7 premiers caractères).
+3. Créez, **à la racine du dépôt**, un fichier `carnet_<vosdeuxprenoms>.md` avec une
+   ligne : votre binôme et la date du jour. Lancez `git status` : dans quelle catégorie
+   apparaît-il ?
+4. Créez, dans `rendus/` (créez le dossier s'il n'existe pas), un second fichier
+   quelconque. Relancez `git status`. **Ce second fichier n'apparaît pas** — pourquoi ?
+   Ouvrez `.gitignore` et trouvez la ligne responsable. *(C'est voulu : votre travail
+   individuel ne doit jamais remonter vers le dépôt du cours — c'est aussi pour ça qu'il
+   n'y a pas de dépôt séparé par binôme : un seul dépôt, un `.gitignore` qui protège les
+   dossiers de travail de chacun.)*
+5. `git add carnet_<vosdeuxprenoms>.md`, puis `git status` à nouveau : qu'est-ce qui a
+   changé dans l'affichage ?
+6. `git commit -m "carnet de bord"`, puis `git log --oneline` : le nombre de commits est
+   maintenant **N + 1**. Vérifiez-le.
+
+**Vérifiable sans l'enseignant** : le nombre de commits avant/après (N puis N+1), et le
+nom du fichier retrouvé dans `.gitignore`, sont des faits vérifiables par n'importe quel
+autre binôme sur sa propre machine — ils doivent trouver un N différent (leur historique
+avance au même rythme que le vôtre, c'est le même dépôt cloné) mais **le même
+comportement** sur les étapes 3 à 6.
+
+> Ce commit reste **local à votre clone** — il ne part nulle part, il n'y a pas de
+> remote configuré pour vous, et ce n'est pas grave si votre historique personnel diverge
+> d'un binôme à l'autre à partir de maintenant : il vous appartient.
 
 ---
 
@@ -117,4 +173,10 @@ grep "^texte," fichier   chercher "texte" en début de ligne
 find . -name "*.csv"     retrouver des fichiers
 sort -t, -k1,1n fichier  trier un CSV numériquement sur la 1re colonne
 Tab   complète    ↑   commande précédente    Ctrl+C   interrompt
+
+git status              état du dépôt (modifié / ajouté / non suivi)
+git log --oneline       historique des commits
+git diff fichier        ce qui a changé, pas encore ajouté
+git add fichier         prépare un fichier pour le prochain commit
+git commit -m "..."     enregistre un instantané
 ```

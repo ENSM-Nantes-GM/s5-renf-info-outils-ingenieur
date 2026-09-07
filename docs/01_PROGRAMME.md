@@ -91,7 +91,7 @@ de vocabulaire CFD non défini. Manipuler, ne pas conclure.
 - Cadrage explicite : *« voici ce que vous ferez en deuxième cycle, une fois la mécanique
   des fluides acquise »*.
 
-**Livrable** : les 3 livrables des blocs 1–3 réunis au propre dans le dépôt du binôme, plus
+**Livrable** : les 3 livrables des blocs 1–3 réunis au propre dans votre clone du dépôt, plus
 une capture de la manipulation ParaView.
 
 → `docs/05_BLOC4_ParaView.md`
@@ -106,9 +106,10 @@ une capture de la manipulation ParaView.
 | Valeur retrouvée dans un fichier + commande expliquée | B2 | 25 % |
 | Script : moyenne + extremum + $P/V^3$ constant | B3 | 25 % |
 | Figure `P(V)` légendée et exportée + commentaire | B3 | 25 % |
-| Dépôt du binôme propre et à jour + capture ParaView | B4 | 25 % |
+| Clone du dépôt propre et à jour + capture ParaView | B4 | 25 % |
 
-Travail en binôme : les deux noms sur chaque livrable, dépôt partagé.
+Travail en binôme : les deux noms sur chaque livrable, dans `rendus/` de votre clone
+local (pas de dépôt séparé par binôme — voir bloc 2, module git).
 
 ---
 

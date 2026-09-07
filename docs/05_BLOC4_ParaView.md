@@ -35,7 +35,7 @@ pour ne pas alourdir le bloc 1, qui a déjà son propre point dur de minutage.)*
 
 ## 0 h 00 – 0 h 10 · Consolidation express
 
-Rassemblez dans le dépôt de votre binôme les 3 livrables des blocs 1–3 (bloc de
+Rassemblez dans votre clone du dépôt les 3 livrables des blocs 1–3 (bloc de
 vérification, script `analyse_essais.py` complété, figure `essais_vitesse.png`).
 On y ajoute la capture ParaView à la fin de ce bloc.
 
@@ -90,7 +90,7 @@ n'afficher que les zones de vitesse la plus élevée — au centre du canal.)*
 
 1. `File > Save Screenshot...` (ou l'icône appareil photo dans la barre d'outils).
 2. Choisissez une résolution raisonnable (1920×1080 suffit), enregistrez dans
-   `rendus/capture_bloc4_<nom1>_<nom2>.png` de votre dépôt de binôme.
+   `rendus/capture_bloc4_<nom1>_<nom2>.png` de votre clone du dépôt.
 3. Vérifiez l'image obtenue : la coupe colorée doit être visible et lisible, avec sa
    légende de couleur.
 
@@ -98,7 +98,7 @@ n'afficher que les zones de vitesse la plus élevée — au centre du canal.)*
 
 ## 1 h 50 – 2 h 00 · Bilan
 
-**Livrable** (dépôt du binôme) :
+**Livrable** (dans votre clone du dépôt) :
 - les 3 livrables des blocs 1–3, rassemblés et à jour ;
 - la capture ParaView de la coupe colorée par pression.
 
