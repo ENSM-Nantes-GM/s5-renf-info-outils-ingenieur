@@ -1,8 +1,8 @@
-# Bloc 2 — TP commandes Unix (2 h)
+# Bloc 2 — TP commandes Unix & Git (2 h)
 
-**Binômes.** Objectif : savoir se déplacer dans un terminal Linux et retrouver une
-information dans un fichier de données. L'environnement (bloc 1) est acquis, on ne
-réinstalle rien.
+**Binômes.** Objectif : savoir se déplacer dans un terminal Linux, retrouver une
+information dans un fichier de données, et comprendre ce que git montre de l'état d'un
+dépôt. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
 
 ---
 

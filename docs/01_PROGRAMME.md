@@ -38,21 +38,23 @@ ses fichiers.
 
 ---
 
-## Bloc 2 — TP commandes Unix (2 h)
+## Bloc 2 — TP commandes Unix & Git (2 h)
 
-**Objectif** : savoir se déplacer dans un terminal Linux et retrouver une information
-dans un fichier de données.
+**Objectif** : savoir se déplacer dans un terminal Linux, retrouver une information dans
+un fichier de données, et comprendre ce que git montre de l'état d'un dépôt.
 
 - Se déplacer et regarder : `pwd`, `ls`, `cd`, `tree`, `cat`, `less`, `head`, `tail`.
 - Chercher : `grep`, `find`, complétion avec `Tab`, historique avec `↑`.
 - Ouvrir le dépôt dans VS Code (`code .`), terminal intégré.
 - Une progression de tâches sur `data/essais_vitesse.csv` : chaque commande sert à obtenir
   un résultat qu'on ne pouvait pas obtenir autrement.
+- Git, premiers pas : `status`, `log`, `diff`, `add`, `commit` — dans le clone local,
+  sans remote, sans rien pousser nulle part.
 
 **Livrable** : une valeur retrouvée dans `data/essais_vitesse.csv`, la commande exacte qui
 l'a produite, et une phrase expliquant ce qu'elle fait. Vérifiable sans l'enseignant.
 
-→ `docs/03_BLOC2_Shell.md`
+→ `docs/03_BLOC2_Shell-Git.md`
 
 ---
 
