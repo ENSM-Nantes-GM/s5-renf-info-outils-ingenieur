@@ -3,209 +3,150 @@
 **Binômes.** Objectif : lire le fichier de données, calculer, tracer une figure propre,
 et faire apparaître la loi en cube $P \approx k\,V^3$ — par le calcul et par le graphe.
 
-> 🟡 **Fusion mécanique en attente de rédaction (LOT 4)** : ce fichier assemble pour
-> l'instant `03_BLOC2_Python.md` (partie A) et `04_BLOC3_Trace.md` (partie B) tels
-> qu'ils existaient, sans réécriture de contenu (LOT 1). Le point dur signalé au LOT 1 —
-> bases Python + post-traitement dans 2 h pour un public sans prérequis — reste entier :
-> LOT 4 tranche le minutage réel, la fusion des deux exercices « livrable » en un seul,
-> et l'arbitrage script-à-trous / page-blanche (décision enseignant, voir programme).
+> **Point dur (signalé au LOT 1, tranché par défaut au LOT 4)** : ce bloc fait tenir les
+> bases Python *et* le post-traitement dans 2 h pour un public sans aucun prérequis.
+> Choix retenu par défaut : `scripts/analyse_essais.py` et `scripts/trace_essais.py` sont
+> des **squelettes à trous** (quelques lignes marquées `# A COMPLETER`), pas des pages
+> blanches. Argument : sur 2 h sans prérequis, écrire `pandas`/`matplotlib` idiomatique
+> depuis zéro mange le temps qui doit aller à la compréhension (loi en cube, log-log) ;
+> compléter un calcul déjà cadré laisse ce temps disponible. **L'enseignant tranche** —
+> si la page blanche est préférée, retirer les `...` des deux fichiers et garder le
+> reste du minutage. Le second levier (travail inter-blocs, ex. lire le CSV en devoir
+> avant la séance) reste disponible si 2 h s'avèrent trop justes à l'usage.
 
 ---
 
-## Partie A — Python, les bases utiles
-
-### 0 h 00 – 0 h 20 · Lancer Python
-
-Deux façons :
+## 0 h 00 – 0 h 15 · Lancer Python, les briques de base
 
 ```bash
 python3
 ```
 ouvre l'invite interactive (`>>>`). On tape une ligne, elle s'exécute. `exit()` pour sortir.
-
-Ou bien on écrit un fichier `mon_script.py` et on l'exécute :
-```bash
-python3 mon_script.py
-```
-
-Créez `scripts/essai.py` dans VS Code :
-```python
-print("Bonjour")
-V = 12
-print("vitesse :", V, "noeuds")
-```
-puis `python3 scripts/essai.py`.
-
----
-
-### 0 h 20 – 0 h 50 · Les briques de base
+Ou bien on écrit un fichier `.py` et on l'exécute : `python3 scripts/essai.py`.
 
 ```python
-# nombres et variables
+# nombres, variables, listes, boucle, test
 V = 12.0
 P = 1996
-rapport = P / V**3          # ** = puissance  ->  proche de 1,15
-print(rapport)
+print(P / V**3)                      # proche de 1,15
 
-# listes
 vitesses = [8.0, 10.0, 12.0, 14.0]
-print(vitesses[0])          # premier élément
-print(len(vitesses))        # combien d'éléments
-
-# boucle
 for v in vitesses:
-    print(v, "noeuds ->", v * 0.514, "m/s")
-
-# test
-for v in vitesses:
-    if v >= 12.0:
-        print(v, "c'est rapide")
+    print(v, "noeuds ->", v**3, "V^3")
 ```
 
-**Exercice A** — affichez, pour chaque vitesse de la liste `vitesses`, la valeur `v**3`.
+**Exercice éclair** : affichez, pour chaque vitesse de `vitesses`, la valeur `v**3`.
 
 ---
 
-### 0 h 50 – 1 h 30 · Lire le fichier de données
-
-#### Version « à la main » (pour comprendre)
+## 0 h 15 – 0 h 35 · Lire le fichier de données
 
 ```python
+# à la main, pour comprendre
 lignes = open("data/essais_vitesse.csv").read().splitlines()
-print(lignes[0])            # l'en-tête : vitesse_noeuds,puissance_kW
+V, P = [], []
+for ligne in lignes[1:]:                # on saute l'en-tête
+    a, b = ligne.split(",")
+    V.append(float(a)); P.append(float(b))
 
-V = []
-P = []
-for ligne in lignes[1:]:            # on saute l'en-tête
-    a, b = ligne.split(",")         # coupe sur la virgule
-    V.append(float(a))
-    P.append(float(b))
-
-print("nombre de points :", len(V))
-print("premières vitesses :", V[:3])
-```
-
-#### Version `pandas` (l'outil normal)
-
-```python
+# avec pandas, l'outil normal
 import pandas as pd
-
 df = pd.read_csv("data/essais_vitesse.csv")
 print(df.head())
-print(df["vitesse_noeuds"].tolist())
 ```
 
 ---
 
-### 1 h 30 – 2 h 00 · Calculer
+## 0 h 35 – 1 h 05 · Calculer — `scripts/analyse_essais.py` (livrable 1)
 
-Complétez `scripts/analyse_essais.py` :
+Ouvrez `scripts/analyse_essais.py` : trois lignes sont marquées `# A COMPLETER`
+(moyenne de `P`, index de la vitesse max avec `.idxmax()`, rapport `P / V**3`). Le
+script **plante volontairement** tant qu'elles ne sont pas remplies — c'est le signal
+que vous n'avez pas fini, pas un bug.
 
-```python
-import pandas as pd
-
-df = pd.read_csv("data/essais_vitesse.csv")
-V = df["vitesse_noeuds"]
-P = df["puissance_kW"]
-
-# 1. puissance moyenne
-P_moy = P.mean()
-print("puissance moyenne :", round(P_moy, 1), "kW")
-
-# 2. vitesse maximale de l'essai + la puissance à ce point
-i = V.idxmax()
-print("vitesse max :", V[i], "noeuds, soit", P[i], "kW")
-
-# 3. le rapport P / V^3 pour chaque ligne : est-il à peu près constant ?
-df["P_sur_V3"] = P / V**3
-print(df[["vitesse_noeuds", "puissance_kW", "P_sur_V3"]])
-print("P/V^3 : min", round(df['P_sur_V3'].min(), 3),
-      " max", round(df['P_sur_V3'].max(), 3))
+```bash
+python3 scripts/analyse_essais.py
 ```
 
-1. le script qui affiche **la puissance moyenne** et **la vitesse maximale** (avec sa puissance) ;
-2. le tableau de `P / V**3` ;
-3. **2–3 phrases** : ce rapport est-il constant ? Qu'est-ce que ça dit sur la relation entre
-   `P` et `V` ? (indice : si $P = k\,V^3$ alors $P/V^3 = k$ = constante).
-
-> On trace tout ça proprement dans la partie B, ci-dessous.
-
-#### Aide-mémoire
-
-```python
-x = 3.0            variable
-x ** 2            puissance
-[a, b, c]          liste            len(liste)   longueur
-for e in liste:    boucle
-if condition:      test
-
-import pandas as pd
-df = pd.read_csv("fichier.csv")
-df["colonne"]              une colonne
-df["colonne"].mean()      moyenne      .min() .max() .idxmax()
-df.head()                 aperçu
-```
+**Livrable 1** (`rendus/bloc3_<nom1>_<nom2>.py` du dépôt de binôme, une fois complété) :
+1. le script affiche **la puissance moyenne** et **la vitesse maximale** (+ sa puissance) ;
+2. le tableau de `P / V**3` s'affiche sans erreur ;
+3. **2–3 phrases** (dans un fichier `.md` à côté) : ce rapport est-il constant ? Qu'est-ce
+   que ça dit sur la relation entre `P` et `V` ? *(indice : si $P = k\,V^3$ alors
+   $P/V^3 = k$ = constante)*.
 
 ---
 
-## Partie B — Tracé et export de figure
+## 1 h 05 – 1 h 45 · Tracer — `scripts/trace_essais.py` (livrable 2)
 
-### Premiers tracés avec matplotlib
+### D'abord, à la main, pour voir
 
 ```python
-import pandas as pd
 import matplotlib.pyplot as plt
-
-df = pd.read_csv("data/essais_vitesse.csv")
-V = df["vitesse_noeuds"]
-P = df["puissance_kW"]
-
-plt.plot(V, P, "o")                 # "o" = des points, pas une ligne
-plt.xlabel("Vitesse [noeuds]")
-plt.ylabel("Puissance [kW]")
-plt.title("Essais de vitesse")
-plt.grid(True)
+plt.plot(V, P, "o")
+plt.xlabel("Vitesse [noeuds]"); plt.ylabel("Puissance [kW]")
+plt.title("Essais de vitesse"); plt.grid(True)
 plt.show()
 ```
 
-À voir ensemble : `plot` vs `scatter`, styles (`"o"`, `"-"`, `"o-"`), couleurs, `figure(figsize=...)`.
+### Puis le squelette à compléter
+
+Ouvrez `scripts/trace_essais.py`. Deux blancs à combler :
+
+1. **`k`** — le facteur du modèle $P = k\,V^3$, calé sur vos données (même calcul qu'au
+   livrable 1 : moyenne de `P / V**3`).
+2. **L'échelle log-log** — remplacez `ax2.plot(...)` par `ax2.loglog(...)` (même
+   signature) pour les points *et* le modèle, puis mesurez la pente réelle avec
+   `np.polyfit(np.log(V), np.log(P), 1)[0]`.
+
+**C'est ce deuxième blanc qui est le moment du bloc** : en échelle normale, la loi en
+cube est une courbe qui monte vite ; en log-log, elle devient une **droite**, et sa pente
+mesurée doit tomber près de **3**. Vous devez la voir apparaître vous-même en lançant le
+script — personne ne vous la montre avant.
+
+```bash
+python3 scripts/trace_essais.py
+```
+
+Tant que les blancs ne sont pas remplis, le script s'arrête avec une erreur claire
+(`unsupported operand type(s) for *: 'ellipsis' and ...`) — normal, complétez la ligne
+indiquée par le message.
 
 ---
 
-### Superposer le modèle en cube
+## 1 h 45 – 2 h 00 · Figure finale (livrable 2, suite)
+
+Une fois le script complet et lancé sans erreur, il produit
+`sortie/essais_vitesse.png` (deux panneaux : échelle normale + log-log) et affiche
+l'exposant mesuré dans le terminal.
+
+Exigences avant de rendre :
+- **regardez la figure** — ouvrez `sortie/essais_vitesse.png` dans VS Code, ne vous fiez
+  pas au seul « ça tourne sans erreur » ;
+- copiez-la dans `rendus/figure_bloc3_<nom1>_<nom2>.png` de votre dépôt de binôme ;
+- ajoutez 2 phrases de commentaire : la puissance croît-elle proportionnellement à la
+  vitesse ? à son carré ? à son cube ? que coûte, en puissance, le passage de 11 à
+  14 nœuds (le script l'affiche) ?
+
+---
+
+## Aide-mémoire
 
 ```python
+import pandas as pd
+df = pd.read_csv("fichier.csv")
+df["colonne"].mean()   .min()   .max()   .idxmax()
+
 import numpy as np
+np.linspace(a, b, 100)                       # 100 points entre a et b
+np.polyfit(np.log(x), np.log(y), 1)[0]       # pente d'une droite log-log
 
-k = (P / V**3).mean()              # calé sur les données (vu en partie A)
-V_lisse = np.linspace(V.min(), V.max(), 100)
-P_modele = k * V_lisse**3
-
-plt.plot(V, P, "o", label="essais")
-plt.plot(V_lisse, P_modele, "-", label=f"modèle  P = {k:.2f} · V³")
-plt.legend()
+import matplotlib.pyplot as plt
+plt.plot(x, y, "o", label="...")             # points
+plt.loglog(x, y, "o", label="...")           # points, échelle log-log
+plt.xlabel(...); plt.ylabel(...); plt.legend(); plt.grid(True)
+plt.savefig("chemin.png", dpi=150, bbox_inches="tight")
 ```
 
-Puis l'**échelle log-log** : la loi en cube devient une **droite**.
-```python
-plt.xscale("log"); plt.yscale("log")
-```
-On peut mesurer la pente : `np.polyfit(np.log(V), np.log(P), 1)[0]` ≈ **3**.
-
----
-
-### Figure finale (livrable)
-
-Exigences :
-- points de mesure **+** courbe modèle ;
-- axes **nommés avec unités**, titre, légende, grille ;
-- taille raisonnable, export **PNG** lisible :
-  ```python
-  plt.savefig("rendus/figure_bloc3_<nom1>_<nom2>.png", dpi=150, bbox_inches="tight")
-  ```
-
-**Livrable** (`rendus/` du dépôt de binôme) : la figure PNG + 2 phrases de commentaire
-(la puissance croît-elle proportionnellement à la vitesse ? à son carré ? à son cube ?
-que coûte, en puissance, le passage de 11 à 14 nœuds ?).
-
-Un script de référence complet : [`../scripts/trace_essais.py`](../scripts/trace_essais.py).
+Lancer : `python3 scripts/analyse_essais.py` puis `python3 scripts/trace_essais.py`
+(depuis la racine du dépôt).

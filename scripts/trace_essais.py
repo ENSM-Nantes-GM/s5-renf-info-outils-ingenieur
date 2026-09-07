@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script de référence (bloc 3) — figure puissance / vitesse des essais de vitesse.
+Bloc 3 -- squelette a completer : figure puissance / vitesse des essais.
+
+Ce script n'est PAS fonctionnel tel quel : les lignes marquees "A COMPLETER"
+manquent. Une fois complete :
 
     python3 scripts/trace_essais.py
 
-Produit sortie/essais_vitesse.png (échelle normale + log-log) et affiche l'exposant
-mesuré de la loi P ~ V^n (attendu : proche de 3).
+doit produire sortie/essais_vitesse.png (echelle normale + log-log) et
+afficher l'exposant mesure de la loi P ~ V^n (attendu : proche de 3).
 """
 from pathlib import Path
 
@@ -25,13 +28,15 @@ df = pd.read_csv(CSV)
 V = df["vitesse_noeuds"].to_numpy()
 P = df["puissance_kW"].to_numpy()
 
-k = float(np.mean(P / V**3))                     # modèle calé sur les données
-exposant = float(np.polyfit(np.log(V), np.log(P), 1)[0])
+# --- Étape 1 : caler le modèle P = k*V^3 sur les données -------------------
+# A COMPLETER : k, moyenne de P / V**3 (vu au bloc 3, partie calcul)
+k = ...
 V_lisse = np.linspace(V.min(), V.max(), 100)
 P_modele = k * V_lisse**3
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
 
+# --- Premier tracé : points de mesure + modèle, échelle normale -----------
 ax1.plot(V, P, "o", label="essais")
 ax1.plot(V_lisse, P_modele, "-", label=f"modèle  $P = {k:.2f}\\,V^3$")
 ax1.set_xlabel("Vitesse [nœuds]")
@@ -40,8 +45,16 @@ ax1.set_title("Essais de vitesse — échelle normale")
 ax1.grid(True, alpha=0.3)
 ax1.legend()
 
-ax2.loglog(V, P, "o", label="essais")
-ax2.loglog(V_lisse, P_modele, "-", label=f"pente mesurée ≈ {exposant:.2f}")
+# --- Étape 2 : échelle log-log -- la loi en cube doit devenir une droite --
+# A COMPLETER : tracez V,P et V_lisse,P_modele sur ax2 en échelle log-log
+# (indice : ax2.loglog(...) remplace ax2.plot(...), même signature)
+...
+
+# A COMPLETER : mesurez la pente réelle de la droite log-log avec
+# np.polyfit(np.log(V), np.log(P), 1) -- le premier élément renvoyé est la
+# pente. Comparez-la à 3.
+exposant = ...
+
 ax2.set_xlabel("Vitesse [nœuds]  (échelle log)")
 ax2.set_ylabel("Puissance [kW]  (échelle log)")
 ax2.set_title("Échelle log-log — la loi en cube devient une droite")
