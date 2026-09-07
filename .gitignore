@@ -19,3 +19,10 @@ sortie/
 # Ne jamais committer de travail d'étudiant nominatif
 rendus/
 copies/
+
+# Versant enseignant — domicile unique et ignoré.
+# Critère : un fichier est public si un étudiant s'en sert. Tout ce qui n'est pas
+# destiné aux étudiants (journal de construction, corrigés B1-B4, préparation
+# ParaView) vit ICI, jamais ailleurs dans le dépôt — pour ne jamais avoir à
+# retirer un fichier déjà suivi (un blob retiré reste dans l'historique).
+/enseignant/
