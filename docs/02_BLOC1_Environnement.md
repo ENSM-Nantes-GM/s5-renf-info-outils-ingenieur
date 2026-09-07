@@ -68,7 +68,14 @@ script — il reprend à l'étape suivante.
 ## 1 h 45 – 2 h 00 · Bilan
 
 **Livrable** : bloc de vérification (`verifie_mon_install.py`) sans `[ MANQUE ]`, sur
-**chaque** machine du binôme — même celle qui a démarré en retard.
+chaque machine du binôme.
+
+**Si un binôme n'y arrive pas dans les 2 h** : il termine l'installation **à la maison**,
+en autonomie, en relançant `installer_poste.ps1` (ou en suivant
+`00_PRE-VOL_Installation.md` si le script ne s'applique pas hors machine d'école) et
+`docs/00b_CA_NA_PAS_MARCHE.md` en cas de blocage. La machine doit être prête **avant le
+bloc 2** — sans quoi le binôme perd aussi la séance suivante, qui suppose l'environnement
+acquis.
 
 - Ouvrir le dépôt dans VS Code (`code .`) et vérifier le badge `WSL: Ubuntu-24.04` en
   bas à gauche.

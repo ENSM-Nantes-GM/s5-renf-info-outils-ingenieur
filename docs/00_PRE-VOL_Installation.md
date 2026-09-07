@@ -2,7 +2,9 @@
 
 > **Public : premières années.** On ne suppose rien : ni ligne de commande, ni Python.
 > **À faire en devoir, chez soi, avant le bloc 1.** Comptez 30 à 60 min selon le réseau.
-> En cas de blocage : `docs/00b_CA_NA_PAS_MARCHE.md`, et on répare ensemble au bloc 1.
+> En cas de blocage : `docs/00b_CA_NA_PAS_MARCHE.md`, et on répare ensemble au bloc 1 —
+> au besoin en terminant à la maison juste après, avant le bloc 2 (voir
+> `docs/02_BLOC1_Environnement.md`, section Bilan).
 >
 > **Ce guide sert aussi de référence pendant le bloc 1** (séance d'installation
 > scriptée sur machines de l'école, voir `docs/02_BLOC1_Environnement.md` et
@@ -140,7 +142,11 @@ c'est suffisant pour démarrer à deux.** Personne ne reste bloqué :
 
 - Chacun tente l'installation chez soi et **renvoie son bloc de vérification** (même s'il est incomplet).
 - Au bloc 1, on répare les installations en retard **pendant que le binôme avance déjà** sur la machine qui marche.
-- Objectif de fin de cours : que **chaque** étudiant reparte avec un environnement en état.
+- **Si les 2 h du bloc 1 ne suffisent pas** pour une machine, ce n'est pas bloquant sur le
+  moment : elle se termine à la maison avant le bloc 2 (même script, même page de
+  dépannage — voir `docs/02_BLOC1_Environnement.md`, section Bilan). L'objectif reste que
+  **chaque** étudiant ait un environnement en état **avant le bloc 2**, pas forcément à la
+  seconde où le bloc 1 se termine.
 
 > Envoyer le bloc de vérification, même « raté », fait partie du devoir : c'est ce qui
 > permet de préparer la réparation à l'avance.
