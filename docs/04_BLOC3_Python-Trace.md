@@ -3,16 +3,11 @@
 **Binômes.** Objectif : lire le fichier de données, calculer, tracer une figure propre,
 et faire apparaître la loi en cube $P \approx k\,V^3$ — par le calcul et par le graphe.
 
-> **Point dur (signalé au LOT 1, tranché par défaut au LOT 4)** : ce bloc fait tenir les
-> bases Python *et* le post-traitement dans 2 h pour un public sans aucun prérequis.
-> Choix retenu par défaut : `scripts/analyse_essais.py` et `scripts/trace_essais.py` sont
-> des **squelettes à trous** (quelques lignes marquées `# A COMPLETER`), pas des pages
-> blanches. Argument : sur 2 h sans prérequis, écrire `pandas`/`matplotlib` idiomatique
-> depuis zéro mange le temps qui doit aller à la compréhension (loi en cube, log-log) ;
-> compléter un calcul déjà cadré laisse ce temps disponible. **L'enseignant tranche** —
-> si la page blanche est préférée, retirer les `...` des deux fichiers et garder le
-> reste du minutage. Le second levier (travail inter-blocs, ex. lire le CSV en devoir
-> avant la séance) reste disponible si 2 h s'avèrent trop justes à l'usage.
+> **Bloc dense, et c'est assumé** : les bases Python et le post-traitement tiennent dans
+> 2 h. Pour que le temps aille à la compréhension (loi en cube, échelle log-log) plutôt
+> qu'à la syntaxe, `scripts/analyse_essais.py` et `scripts/trace_essais.py` vous sont
+> donnés en **squelettes à compléter** — quelques lignes marquées `# A COMPLETER`. Le
+> reste du code est déjà écrit : votre travail est le calcul, pas la plomberie.
 
 ---
 

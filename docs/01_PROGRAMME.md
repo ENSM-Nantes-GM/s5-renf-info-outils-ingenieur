@@ -4,11 +4,10 @@
 disponibles).** Public : premières années, aucun prérequis (ni ligne de commande, ni
 Python).
 
-> **Découpage du 07/09.** L'installation (bloc 1) se fait **en séance**, scriptée — le
-> pré-vol maison (`00_PRE-VOL_Installation.md`) devient un support de préparation en plus
-> de la séance, pas un substitut. Le bloc 4 devient un **TP** de visualisation ParaView, pas
-> une démonstration de 30 min. Ces deux points sont des propositions de l'accompagnement
-> pédagogique, pas des décisions arrêtées — voir « Points ouverts » ci-dessous.
+> **Organisation.** L'installation (bloc 1) se fait **en séance**, scriptée. Le pré-vol
+> maison (`00_PRE-VOL_Installation.md`) reste le mode d'emploi détaillé et le repli si
+> l'installation doit être terminée chez soi — pas un substitut à la séance. Le bloc 4
+> est un **TP** de visualisation ParaView.
 
 ## Fil conducteur
 
@@ -68,11 +67,10 @@ apparaître la loi en cube — par le calcul et par le graphe.
 - `matplotlib` : points vs courbe, axes légendés, export PNG.
 - Échelle log-log : la loi en cube devient une droite de pente 3 — **produite par eux**.
 
-> **Point dur** (signalé au LOT 1, à instruire) : ce bloc fusionne les bases Python *et*
-> le post-traitement dans 2 h, pour un public sans aucun prérequis — c'est le vrai risque
-> du nouveau découpage. Deux leviers possibles, à trancher par l'enseignant : un script à
-> trous plutôt qu'une page blanche pour `scripts/analyse_essais.py` / `scripts/trace_essais.py`,
-> et/ou du travail inter-blocs (préparation avant la séance).
+> **Bloc dense** : les bases Python *et* le post-traitement tiennent dans 2 h, pour un
+> public sans prérequis. Pour que le temps aille à la compréhension plutôt qu'à la
+> syntaxe, `scripts/analyse_essais.py` et `scripts/trace_essais.py` sont fournis en
+> **squelettes à compléter**, pas en pages blanches.
 
 **Livrable** : script (moyenne, extremum, $P/V^3$) + figure `P(V)` légendée (points +
 modèle cube) exportée en PNG, avec commentaire.
@@ -103,21 +101,11 @@ une capture de la manipulation ParaView.
 | Livrable | Bloc | Poids indicatif |
 |---|---|---|
 | Bloc de vérification d'installation, sans `[ MANQUE ]` | B1 | présence |
-| Valeur retrouvée dans un fichier + commande expliquée | B2 | 25 % |
+| Valeur retrouvée dans un fichier + commande expliquée (Q1-Q2) | B2 | 15 % |
+| Exercice git : nombre de commits avant/après, ligne du `.gitignore` identifiée | B2 | 10 % |
 | Script : moyenne + extremum + $P/V^3$ constant | B3 | 25 % |
 | Figure `P(V)` légendée et exportée + commentaire | B3 | 25 % |
 | Clone du dépôt propre et à jour + capture ParaView | B4 | 25 % |
 
 Travail en binôme : les deux noms sur chaque livrable, dans `rendus/` de votre clone
 local (pas de dépôt séparé par binôme — voir bloc 2, module git).
-
----
-
-## Points ouverts (décisions enseignant)
-
-1. Installation en séance (proposition) ou pré-vol maintenu strictement à la maison.
-2. TP ParaView de visualisation (proposition) ou démo de 30 min conservée.
-3. Bloc 3 : script à trous ou page blanche pour les deux exercices.
-
-Si l'enseignant tranche autrement sur 1 ou 2, seuls les blocs 1 et 4 changent — le reste
-du programme (blocs 2 et 3, fil conducteur, évaluation) tient.

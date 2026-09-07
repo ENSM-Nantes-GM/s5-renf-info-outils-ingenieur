@@ -2,18 +2,14 @@
 
 **Binômes.** Objectif : ouvrir, regarder, filtrer et exporter un fichier de données 3D.
 **Pas d'interprétation d'écoulement, pas de vocabulaire CFD non défini** — on manipule,
-on ne conclut pas. Cadrage à annoncer : *« voici ce que vous ferez en deuxième cycle, une
-fois que vous aurez la mécanique des fluides — aujourd'hui, on apprivoise l'outil. »*
+on ne conclut pas. Ce que vous voyez ici, vous l'exploiterez vraiment en deuxième cycle,
+une fois la mécanique des fluides acquise — aujourd'hui, on apprivoise l'outil.
 
-> **Décisions vérifiées avant d'écrire ce TP** (voir rapport de lot) :
-> - **ParaView Windows natif**, plutôt que ParaView dans WSL — évite toute question
->   d'affichage graphique (WSLg) sur des machines d'école possiblement hétérogènes.
->   *Non vérifié en conditions réelles sur machine d'école : à confirmer par l'enseignant
->   avant la séance (voir écart signalé en fin de rapport de lot).*
-> - **Jeu de données** : un extrait déjà calculé du TD Poiseuille (PerfNav/FON-S7),
->   converti en un **fichier unique** (`data/tp4_poiseuille.vtu`, 1,6 Mo, 4000 cellules) —
->   pas le TD hélice. Ouverture testée : **< 0,1 s**. Filtrage + export testés et
->   fonctionnels (voir `enseignant/corriges/bloc4_capture*.png`).
+> **Ce dont vous avez besoin** :
+> - **ParaView pour Windows** (pas dans WSL) — installation ci-dessous.
+> - **Le jeu de données** `data/tp4_poiseuille.vtu` (1,6 Mo, 4000 cellules), déjà dans
+>   votre clone du dépôt : un écoulement en conduite déjà calculé. Il s'ouvre en moins
+>   d'une seconde, vous n'attendrez pas.
 
 ---
 
@@ -27,9 +23,8 @@ sur chaque machine :
 2. Lancer l'installateur `.exe` (~300-400 Mo). Pas de configuration particulière.
 3. Vérifier : lancer ParaView, `File > Open`, aucune fenêtre d'erreur au démarrage.
 
-*(Si l'enseignant préfère l'intégrer au script du bloc 1, il suffit d'ajouter le
-téléchargement/silent-install ParaView à `scripts/installer_poste.ps1` — non fait ici
-pour ne pas alourdir le bloc 1, qui a déjà son propre point dur de minutage.)*
+Si l'installation coince, ne restez pas bloqués : en binôme, une machine qui marche
+suffit pour faire le TP à deux.
 
 ---
 
@@ -76,8 +71,8 @@ On y ajoute la capture ParaView à la fin de ce bloc.
    (fixe l'orientation de la coupe), puis **Apply**.
 3. Recolorez la coupe (elle est sélectionnée automatiquement) par `p`, comme au point
    précédent, et **Rescale to Data Range**.
-4. Comparez avec la capture de référence de l'enseignant si vous êtes bloqués — le dégradé
-   de couleur doit être **net et continu** d'un bout à l'autre du canal, sans zones vides
+4. Vérifiez le résultat : le dégradé de couleur doit être **net et continu** d'un bout à
+   l'autre du canal, sans zones vides
    ni couleur uniforme. Une coupe qui n'affiche **rien** signifie en général que le plan de
    coupe ne traverse pas les données : revérifiez le bouton « Z Normal » à l'étape 2.
 

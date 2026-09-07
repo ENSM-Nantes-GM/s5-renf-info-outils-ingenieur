@@ -82,13 +82,4 @@ acquis.
 - Objectif de sortie : chaque étudiant sait où sont ses fichiers Linux et peut relancer
   seul `python3 scripts/verifie_mon_install.py`.
 
----
 
-## Notes enseignant sur le minutage
-
-- Téléchargement WSL/Ubuntu (~2 Go) + redémarrage : compter 15 à 25 min pour les
-  machines qui partent de zéro. Sur un parc de machines d'école déjà utilisé pour
-  d'autres cours, une partie a probablement déjà WSL — le script le détecte et saute
-  l'étape (pas de redémarrage, pas d'attente).
-- Le script n'installe qu'une fois : relancé une seconde fois, la partie Python/paquets
-  ne réappelle `sudo` que si quelque chose manque encore.

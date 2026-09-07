@@ -56,9 +56,7 @@ commandes. L'explorateur de fichiers à gauche montre la même arborescence.
 
 > **Q1 et Q2 sont le socle, à finir dans ce créneau. Q3 et le bonus sont pour qui a le
 > temps** — ne les sacrifiez pas en les bâclant, laissez-les plutôt pour la fin s'il en
-> reste, ou pour chez vous. *(Arbitrage de minutage : voir rapport de lot — 45 min pour
-> 3 questions + bonus est juste pour un public sans prérequis, Q1/Q2 restent le vrai
-> objectif du bloc.)*
+> reste, ou pour chez vous.
 
 Nouvelles commandes pour ce TP :
 

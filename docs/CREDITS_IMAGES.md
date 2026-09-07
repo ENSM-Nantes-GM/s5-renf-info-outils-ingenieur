@@ -5,7 +5,7 @@ compris les captures d'écran maison (« capture d'écran, [nom], [date] »). Au
 sans ligne de crédit correspondante. Ce dépôt est **public** : une image sans licence
 claire ne se commite pas, on demande d'abord.
 
-## Politique retenue (LOT 11, vérifiée avant tout usage)
+## Politique retenue (vérifiée avant tout usage)
 
 | Outil | Statut vérifié | Usage dans ce dépôt |
 |---|---|---|
@@ -23,8 +23,7 @@ quelque chose au module git du bloc 2 — pas systématique.
 
 ## Images actuellement dans le dépôt public
 
-*(aucune à ce jour — LOT 11 prépare le mécanisme de crédit avant le premier usage réel,
-conformément à la consigne « à vérifier avant usage »)*
+*(aucune à ce jour.)*
 
 Quand une image est ajoutée (ex. capture ParaView prise en séance pour illustrer
 `docs/05_BLOC4_ParaView.md`), ajouter une ligne ici avant de committer, au format :

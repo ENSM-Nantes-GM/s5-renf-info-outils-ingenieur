@@ -103,7 +103,7 @@ git clone https://github.com/ChrisVhk/Informatique-Appliquee-S5.git
 cd Informatique-Appliquee-S5
 code .
 ```
-*(l'adresse exacte du dépôt vous sera confirmée par l'enseignant)*
+
 
 ---
 
