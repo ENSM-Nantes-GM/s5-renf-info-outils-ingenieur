@@ -21,7 +21,22 @@ Informatique-Appliquee-S5/
 ├── docs/     — 00 pré-vol · 00b dépannage · 01 programme
 │             · 02 bloc 1 (environnement) · 03 bloc 2 (shell & git) · 04 bloc 3 (python/tracé) · 05 bloc 4 (ParaView)
 ├── scripts/  — installer_poste.ps1 (installation scriptée bloc 1) · verifie_mon_install.py (vérification, une ligne)
-└── data/     — essais_vitesse.csv (18 points V/P) + notice
+├── data/     — essais_vitesse.csv (18 points V/P) + notice · tp4_poiseuille.vtu (bloc 4)
+└── Seances/  — sources des supports de séance (voir note ci-dessous)
+```
+
+## Supports de séance (PPTX)
+
+`Seances/S<NN>_Slides.md` est la **source** de chaque deck de séance ; `Seances/generer_pptx_S<NN>.py`
+le fabrique à la charte ENSM. Les `.pptx` eux-mêmes, ainsi que le noyau `_Setup/` (gabarit, logos —
+copie locale synchronisée depuis le dépôt de cours privé) **ne sont jamais committés** : ce sont des
+artefacts régénérables et, pour le noyau, de l'identité visuelle ENSM qui n'a pas à être publique.
+Régénérer après avoir synchronisé `_Setup/` (enseignant uniquement — voir `_Setup/SYNCHRONISER.md`
+une fois synchronisé) :
+
+```bash
+python3 Seances/generer_pptx_S01.py
+_Setup/verifier_deck.sh Seances/S01.pptx   # rendu à regarder, obligatoire
 ```
 
 ## Fil conducteur
