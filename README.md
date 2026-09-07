@@ -20,7 +20,7 @@ d'**essais de vitesse** d'un navire.
 Informatique-Appliquee-S5/
 ├── docs/     — 00 pré-vol · 00b dépannage · 01 programme
 │             · 02 bloc 1 (environnement) · 03 bloc 2 (shell) · 04 bloc 3 (python/tracé) · 05 bloc 4 (ParaView)
-├── scripts/  — verifie_mon_install.py (vérification d'environnement, une ligne)
+├── scripts/  — installer_poste.ps1 (installation scriptée bloc 1) · verifie_mon_install.py (vérification, une ligne)
 └── data/     — essais_vitesse.csv (18 points V/P) + notice
 ```
 

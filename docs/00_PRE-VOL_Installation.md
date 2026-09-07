@@ -3,6 +3,12 @@
 > **Public : premières années.** On ne suppose rien : ni ligne de commande, ni Python.
 > **À faire en devoir, chez soi, avant le bloc 1.** Comptez 30 à 60 min selon le réseau.
 > En cas de blocage : `docs/00b_CA_NA_PAS_MARCHE.md`, et on répare ensemble au bloc 1.
+>
+> **Ce guide sert aussi de référence pendant le bloc 1** (séance d'installation
+> scriptée sur machines de l'école, voir `docs/02_BLOC1_Environnement.md` et
+> `scripts/installer_poste.ps1`) : ce que vous faites ici à la main, le script du
+> bloc 1 l'enchaîne pour vous. Faire le pré-vol avant n'est donc jamais du temps
+> perdu — ça avance la séance.
 
 On installe **trois choses**, dans cet ordre :
 
