@@ -16,7 +16,9 @@ On installe **trois choses**, dans cet ordre :
 2. **VS Code** — l'éditeur de code, côté Windows, connecté à Ubuntu.
 3. **Python et 3 bibliothèques** — pour lire des données, calculer, tracer.
 
-> Pas de OpenFOAM, pas de ParaView : ce n'est pas ce cours-ci.
+> Pas de OpenFOAM : ce n'est pas ce cours-ci. **ParaView** sert en revanche au bloc 4
+> (TP de visualisation) — voir `docs/05_BLOC4_ParaView.md` pour son installation, séparée
+> de ce pré-vol puisqu'elle n'est nécessaire qu'au dernier bloc.
 
 ---
 
