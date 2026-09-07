@@ -1,10 +1,8 @@
 # Bloc 2 — TP commandes Unix (2 h)
 
 **Binômes.** Objectif : savoir se déplacer dans un terminal Linux et retrouver une
-information dans des fichiers. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
-
-> 🟡 Section TP à densifier — voir LOT 3 (progression de tâches sur le CSV réel,
-> livrable vérifiable sans l'enseignant).
+information dans un fichier de données. L'environnement (bloc 1) est acquis, on ne
+réinstalle rien.
 
 ---
 
@@ -40,7 +38,9 @@ commande précédente.
 1. Placez-vous dans le dépôt, affichez le chemin complet.
 2. Listez `data/`. Combien de fichiers ?
 3. Affichez les 3 premières lignes de `data/essais_vitesse.csv`. Que contient la 1re ligne ?
-4. Combien de lignes de données (sans l'en-tête) ?
+4. `wc -l data/essais_vitesse.csv` répond-il à « combien de **mesures** contient ce
+   fichier » ? Comparez avec `tail -n +2 data/essais_vitesse.csv | wc -l`. Les deux
+   nombres sont différents — pourquoi ? *(on s'en resert dans le TP ci-dessous)*
 
 ### Ouvrir le tout dans VS Code
 
@@ -52,29 +52,54 @@ commandes. L'explorateur de fichiers à gauche montre la même arborescence.
 
 ---
 
-## 1 h 00 – 2 h 00 · Chercher une information
+## 1 h 00 – 2 h 00 · TP — retrouver un résultat dans les essais de vitesse
+
+Nouvelles commandes pour ce TP :
 
 | Commande | Ce qu'elle fait | Exemple |
 |---|---|---|
-| `grep` | cherche un texte dans un fichier | `grep "13.0" data/essais_vitesse.csv` |
+| `grep "texte" fichier` | cherche un texte dans un fichier | `grep "13.0" data/essais_vitesse.csv` |
 | `grep -n` | + numéro de ligne | `grep -n "puissance" data/*.csv` |
 | `grep -i` | ignore majuscules/minuscules | `grep -i "vitesse" docs/01_PROGRAMME.md` |
+| `grep "^13.0,"` | ancre en **début de ligne** — évite de matcher par accident un nombre qui contiendrait la même suite de chiffres ailleurs sur la ligne | `grep "^13.0," data/essais_vitesse.csv` |
 | `find` | cherche des fichiers par nom | `find . -name "*.md"` |
 | `grep -r` | cherche dans toute une arbo | `grep -r "loi en cube" .` |
+| `sort -t, -k1,1n` | trie un CSV numériquement sur la 1re colonne | `sort -t, -k1,1n data/essais_vitesse.csv` |
+| `|` (tube) | envoie la sortie d'une commande dans une autre | `tail -n +2 fichier \| sort ...` |
 
-**Exercice B (livrable)** — en binôme, à rendre à la fin du bloc :
+**Le TP (livrable)** — en binôme, répondez aux 3 questions ci-dessous dans
+`rendus/bloc2_<nom1>_<nom2>.md` **de votre dépôt de binôme** (pas celui du cours). Pour
+chaque question : **la valeur trouvée**, **la commande exacte** utilisée, et **une
+phrase** expliquant ce qu'elle fait.
 
-> Dans `data/essais_vitesse.csv`, **quelle puissance a été relevée à 13,0 nœuds ?**
-> Donnez :
-> 1. la valeur,
-> 2. **la commande exacte** que vous avez tapée pour la trouver,
-> 3. une phrase expliquant ce que fait cette commande.
->
-> Bonus : donnez la commande qui affiche **uniquement** la ligne des 13,0 nœuds **et** celle
-> des 16,0 nœuds, en une seule fois.
+> Chaque commande doit être une commande que vous avez **réellement tapée et exécutée**
+> — pas une commande recopiée d'ici sans l'avoir lancée.
 
-Déposez la réponse dans un fichier `rendus/bloc2_<nom1>_<nom2>.md` **de votre dépôt de binôme**
-(pas celui du cours).
+**Question 1 — combien de mesures ?**
+Combien le fichier `data/essais_vitesse.csv` contient-il **de mesures** (pas de lignes —
+l'en-tête n'est pas une mesure) ?
+*(reprenez ce que vous avez observé en Exercice A.4)*
+
+**Question 2 — une valeur précise.**
+Quelle puissance a été relevée à **13,0 nœuds** ?
+
+**Question 3 — les extrêmes, sans les supposer.**
+Sans regarder le fichier à l'œil pour deviner l'ordre des lignes, retrouvez la vitesse
+**minimale** et la vitesse **maximale** testées, chacune avec sa puissance. *Indice* :
+`sort -t, -k1,1n data/essais_vitesse.csv` trie le fichier par vitesse croissante — mais
+essayez d'abord sans exclure l'en-tête avec `tail -n +2`, regardez ce que `sort` en fait,
+puis corrigez.
+
+**Bonus** :
+- une seule commande qui affiche **uniquement** les lignes à 13,0 nœuds **et** à 16,0
+  nœuds (indice : `grep -E` accepte un `|` *dans son motif*, entre parenthèses) ;
+- `grep "13.0"` (sans le `^` ni la virgule) fonctionne très bien sur ce fichier — mais
+  pourquoi n'est-ce **pas garanti en général** ? Sur quel genre de fichier ça casserait ?
+
+**Vérifiable sans l'enseignant** : les 3 valeurs sont fixes (elles sont dans le fichier).
+Deux binômes qui trouvent le même chiffre par deux commandes différentes — l'un avec
+`head`/`tail`, l'autre avec `sort` — se sont mutuellement validés : comparez vos réponses
+avec un autre binôme avant de rendre.
 
 ---
 
@@ -87,7 +112,9 @@ cd X / cd ..   entrer dans X / remonter
 cat / less     lire un fichier
 head / tail    voir le début / la fin
 wc -l          compter les lignes
-grep "texte" fichier     chercher "texte"
+tail -n +2 f | wc -l     compter les mesures (sans l'en-tête)
+grep "^texte," fichier   chercher "texte" en début de ligne
 find . -name "*.csv"     retrouver des fichiers
+sort -t, -k1,1n fichier  trier un CSV numériquement sur la 1re colonne
 Tab   complète    ↑   commande précédente    Ctrl+C   interrompt
 ```
