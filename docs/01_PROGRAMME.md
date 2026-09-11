@@ -39,19 +39,19 @@ ses fichiers.
 
 ## Bloc 2 — TP commandes Unix & Git (2 h)
 
-**Objectif** : savoir se déplacer dans un terminal Linux, retrouver une information dans
-un fichier de données, et comprendre ce que git montre de l'état d'un dépôt.
+**Objectif** : une progression à quatre niveaux sur `data/essais_vitesse.csv`, du plus
+simple au plus avancé, puis comprendre ce que git montre de l'état d'un dépôt.
 
 - Se déplacer et regarder : `pwd`, `ls`, `cd`, `tree`, `cat`, `less`, `head`, `tail`.
-- Chercher : `grep`, `find`, complétion avec `Tab`, historique avec `↑`.
-- Ouvrir le dépôt dans VS Code (`code .`), terminal intégré.
-- Une progression de tâches sur `data/essais_vitesse.csv` : chaque commande sert à obtenir
-  un résultat qu'on ne pouvait pas obtenir autrement.
-- Git, premiers pas : `status`, `log`, `diff`, `add`, `commit` — dans le clone local,
-  sans remote, sans rien pousser nulle part.
+- La progression à tiroirs, quatre niveaux sur le même fichier : **retrouver** (`grep`),
+  **compter et trier** (`wc`, `sort`), **filtrer** (`awk`), et un tiroir bonus qui fait
+  apparaître la loi en cube à la main. **Socle : niveaux 1 à 3** — la grande majorité du
+  groupe doit les atteindre ; le niveau 4 est un bonus assumé, sans pression.
+- Git, premiers pas : `status`, `log`, `diff`, `add`, `commit` — dans le clone local (le
+  même que celui cloné à la main en séance 1), sans remote, sans rien pousser nulle part.
 
-**Livrable** : une valeur retrouvée dans `data/essais_vitesse.csv`, la commande exacte qui
-l'a produite, et une phrase expliquant ce qu'elle fait. Vérifiable sans l'enseignant.
+**Livrable** : pour chaque niveau atteint, la valeur trouvée, la commande exacte qui l'a
+produite, et une phrase expliquant ce qu'elle fait. Vérifiable sans l'enseignant.
 
 → `docs/03_BLOC2_Shell-Git.md`
 
@@ -98,14 +98,21 @@ une capture de la manipulation ParaView.
 
 ## Évaluation
 
+> **Cette note ne compte pas dans cette UE.** Le niveau qu'elle mesure, lui, compte dans
+> la suite : ce cours est un renforcement, et le tableau ci-dessous reste chiffré pour que
+> l'exigence soit explicite plutôt que floue — sans devenir une note qui remonte.
+
 | Livrable | Bloc | Poids indicatif |
 |---|---|---|
 | Bloc de vérification d'installation, sans `[ MANQUE ]` | B1 | présence |
-| Valeur retrouvée dans un fichier + commande expliquée (Q1-Q2) | B2 | 15 % |
+| Progression à tiroirs, niveaux 1 à 3 (socle) : valeur + commande par niveau atteint | B2 | 15 % |
 | Exercice git : nombre de commits avant/après, ligne du `.gitignore` identifiée | B2 | 10 % |
 | Script : moyenne + extremum + $P/V^3$ constant | B3 | 25 % |
 | Figure `P(V)` légendée et exportée + commentaire | B3 | 25 % |
 | Clone du dépôt propre et à jour + capture ParaView | B4 | 25 % |
+
+Le niveau 4 du bloc 2 (bonus assumé) ne pèse rien dans ce tableau — c'est volontaire, il
+récompense autrement (voir `docs/03_BLOC2_Shell-Git.md`).
 
 Travail en binôme : les deux noms sur chaque livrable, dans `rendus/` de votre clone
 local (pas de dépôt séparé par binôme — voir bloc 2, module git).

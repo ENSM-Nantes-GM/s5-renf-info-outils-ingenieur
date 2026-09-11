@@ -1,8 +1,13 @@
 # Bloc 2 — TP commandes Unix & Git (2 h)
 
-**Binômes.** Objectif : savoir se déplacer dans un terminal Linux, retrouver une
-information dans un fichier de données, et comprendre ce que git montre de l'état d'un
-dépôt. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
+**Binômes.** Objectif : une progression à quatre niveaux sur le même fichier
+(`data/essais_vitesse.csv`), du plus simple au plus avancé, puis comprendre ce que git
+montre de l'état d'un dépôt. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
+
+> **Socle de la séance : niveaux 1 à 3.** C'est ce que tout le monde doit atteindre — la
+> grande majorité du groupe doit y arriver, c'est le choix retenu pour ce cours de
+> renforcement. Le niveau 4 est un **bonus assumé** : pas de pression s'il n'est pas
+> atteint, mais il ouvre sur le bloc 3, à ne pas escamoter pour les binômes en avance.
 
 ---
 
@@ -18,7 +23,7 @@ dépôt. L'environnement (bloc 1) est acquis, on ne réinstalle rien.
 
 ---
 
-## 0 h 15 – 0 h 50 · Se déplacer, lister, lire
+## 0 h 15 – 0 h 40 · Se déplacer, lister, lire
 
 Tapez, observez, recommencez. Le `Tab` complète les noms, la flèche `↑` rappelle la
 commande précédente.
@@ -52,62 +57,102 @@ commandes. L'explorateur de fichiers à gauche montre la même arborescence.
 
 ---
 
-## 0 h 50 – 1 h 35 · TP — retrouver un résultat dans les essais de vitesse
+## 0 h 40 – 1 h 35 · La progression à tiroirs
 
-> **Q1 et Q2 sont le socle, à finir dans ce créneau. Q3 et le bonus sont pour qui a le
-> temps** — ne les sacrifiez pas en les bâclant, laissez-les plutôt pour la fin s'il en
-> reste, ou pour chez vous.
+Un seul fichier, `data/essais_vitesse.csv`, quatre niveaux. Chaque niveau rouvre le
+fichier avec un outil de plus — vous ne repartez pas de zéro, vous creusez. **Niveaux 1
+à 3 : le socle**, tout le monde doit y arriver. **Niveau 4 : bonus assumé**, si le temps
+le permet — pas de pression sinon, mais ne le sautez pas si vous êtes en avance, il
+ouvre sur le bloc 3.
 
-Nouvelles commandes pour ce TP :
-
-| Commande | Ce qu'elle fait | Exemple |
-|---|---|---|
-| `grep "texte" fichier` | cherche un texte dans un fichier | `grep "13.0" data/essais_vitesse.csv` |
-| `grep -n` | + numéro de ligne | `grep -n "puissance" data/*.csv` |
-| `grep -i` | ignore majuscules/minuscules | `grep -i "vitesse" docs/01_PROGRAMME.md` |
-| `grep "^13.0,"` | ancre en **début de ligne** — évite de matcher par accident un nombre qui contiendrait la même suite de chiffres ailleurs sur la ligne | `grep "^13.0," data/essais_vitesse.csv` |
-| `find` | cherche des fichiers par nom | `find . -name "*.md"` |
-| `grep -r` | cherche dans toute une arbo | `grep -r "loi en cube" .` |
-| `sort -t, -k1,1n` | trie un CSV numériquement sur la 1re colonne | `sort -t, -k1,1n data/essais_vitesse.csv` |
-| `|` (tube) | envoie la sortie d'une commande dans une autre | `tail -n +2 fichier \| sort ...` |
-
-**Le TP (livrable : Q1 + Q2)** — en binôme, répondez aux questions ci-dessous dans
-`rendus/bloc2_<nom1>_<nom2>.md` **de votre clone du dépôt du cours** (dans `rendus/`,
-ignoré — voir module git plus bas). Pour chaque question : **la valeur trouvée**, **la
-commande exacte** utilisée, et **une phrase** expliquant ce qu'elle fait.
+**Le rendu** — un fichier par binôme, `rendus/bloc2_<nom1>_<nom2>.md` **de votre clone
+du dépôt du cours** (dans `rendus/`, ignoré — voir module git plus bas). Pour **chaque
+niveau atteint** : la valeur trouvée, **la commande exacte** utilisée, une phrase
+expliquant ce qu'elle fait.
 
 > Chaque commande doit être une commande que vous avez **réellement tapée et exécutée**
 > — pas une commande recopiée d'ici sans l'avoir lancée.
 
-**Question 1 — combien de mesures ?**
-Combien le fichier `data/essais_vitesse.csv` contient-il **de mesures** (pas de lignes —
-l'en-tête n'est pas une mesure) ?
-*(reprenez ce que vous avez observé en Exercice A.4)*
+**Vérifiable sans l'enseignant** : les valeurs sont fixes. Deux binômes qui trouvent le
+même chiffre par deux chemins différents se sont mutuellement validés — comparez vos
+réponses avec un autre binôme avant de rendre. En renforcement, cette boucle de retour
+est la principale récompense disponible.
 
-**Question 2 — une valeur précise.**
-Quelle puissance a été relevée à **13,0 nœuds** ?
+---
 
-**Question 3 (si le temps le permet) — les extrêmes, sans les supposer.**
-Sans regarder le fichier à l'œil pour deviner l'ordre des lignes, retrouvez la vitesse
-**minimale** et la vitesse **maximale** testées, chacune avec sa puissance. *Indice* :
-`sort -t, -k1,1n data/essais_vitesse.csv` trie le fichier par vitesse croissante — mais
-essayez d'abord sans exclure l'en-tête avec `tail -n +2`, regardez ce que `sort` en fait,
-puis corrigez.
+### Niveau 1 — retrouver
 
-**Bonus** :
-- une seule commande qui affiche **uniquement** les lignes à 13,0 nœuds **et** à 16,0
-  nœuds (indice : `grep -E` accepte un `|` *dans son motif*, entre parenthèses) ;
-- `grep "13.0"` (sans le `^` ni la virgule) fonctionne très bien sur ce fichier — mais
-  pourquoi n'est-ce **pas garanti en général** ? Sur quel genre de fichier ça casserait ?
+| Commande | Ce qu'elle fait | Exemple |
+|---|---|---|
+| `grep "texte" fichier` | cherche un texte dans un fichier | `grep "13.0" data/essais_vitesse.csv` |
+| `grep "^13.0,"` | ancre en **début de ligne** — évite de matcher par accident un nombre qui contiendrait la même suite de chiffres ailleurs sur la ligne | `grep "^13.0," data/essais_vitesse.csv` |
 
-**Vérifiable sans l'enseignant** : les valeurs sont fixes (elles sont dans le fichier).
-Deux binômes qui trouvent le même chiffre par deux commandes différentes — pour la
-question 3, l'un avec `head`/`tail`, l'autre avec `sort` — se sont mutuellement validés :
-comparez vos réponses avec un autre binôme avant de rendre.
+**Tâche** : quelle puissance a été relevée à **13,0 nœuds** ?
+
+---
+
+### Niveau 2 — compter et trier
+
+| Commande | Ce qu'elle fait | Exemple |
+|---|---|---|
+| `wc -l` | compte les lignes | `wc -l data/essais_vitesse.csv` |
+| `tail -n +2` | tout sauf la 1re ligne | `tail -n +2 data/essais_vitesse.csv` |
+| `sort -t, -k1,1n` | trie un CSV numériquement sur la 1re colonne | `sort -t, -k1,1n data/essais_vitesse.csv` |
+| `|` (tube) | envoie la sortie d'une commande dans une autre | `tail -n +2 fichier \| sort ...` |
+
+**Tâche 1** — combien le fichier contient-il **de mesures** (pas de lignes — l'en-tête
+n'est pas une mesure) ? *(reprenez ce que vous avez observé en Exercice A.4)*
+
+**Tâche 2** — sans regarder le fichier à l'œil pour deviner l'ordre des lignes,
+retrouvez la vitesse **minimale** et la vitesse **maximale** testées, chacune avec sa
+puissance. *Indice* : `sort -t, -k1,1n data/essais_vitesse.csv` trie par vitesse
+croissante — mais essayez d'abord **sans** exclure l'en-tête avec `tail -n +2`, regardez
+ce que `sort` en fait, puis corrigez. Retenez ce réflexe, il revient au niveau suivant.
+
+---
+
+### Niveau 3 — filtrer
+
+Nouvelle commande : `awk`, qui sait comparer une colonne à un nombre — ce que `grep`
+ne sait pas faire.
+
+```bash
+awk -F, '$2 > ___' fichier      # -F, : les colonnes sont séparées par une virgule
+                                 # $2  : la 2e colonne (puissance_kW)
+```
+
+**Tâche 1** — remplacez `___` par `2000` : quelle est la **première** vitesse dont la
+puissance dépasse 2000 kW ?
+
+**Tâche 2** — combien de mesures au total dépassent 2000 kW ? *(indice : la même
+commande, avec `wc -l` derrière un tube)*
+
+> **Le même piège qu'au niveau 2 vous attend ici, sous une autre forme.** Lancez la
+> commande du niveau 3 **sans** l'avoir fait précéder de `tail -n +2` : que se passe-t-il
+> sur la première ligne du résultat ? `awk` compare `puissance_kW` (le texte de
+> l'en-tête) à `2000` comme si c'était un nombre — et le résultat de cette comparaison
+> n'est pas celui qu'on attend. Le réflexe du niveau 2 (exclure l'en-tête **avant** de
+> traiter les données) s'applique à tout nouvel outil, pas seulement à `sort`.
+
+---
+
+### Niveau 4 — le tiroir du fond *(bonus assumé)*
+
+Deux mesures du fichier, 8,0 et 16,0 nœuds — la vitesse a doublé.
+
+**Tâche** : retrouvez la puissance à ces deux vitesses (deux `grep`, comme au niveau 1),
+puis calculez le rapport (la plus grande puissance divisée par la plus petite). La
+vitesse a doublé — la puissance a-t-elle doublé elle aussi ?
+
+> Vous venez de retrouver, avec un shell et une calculatrice, ce que le bloc 3 appelle la
+> **loi en cube**. Personne ne vous l'a montrée — elle était dans vos propres chiffres.
 
 ---
 
 ## 1 h 35 – 2 h 00 · Git : premiers pas
+
+Vous avez tapé `git clone` en séance 1, à la main, sans que personne n'ait le temps
+d'expliquer ce que cette commande faisait. Voici ce qu'elle a posé sur votre disque.
 
 Vous travaillez depuis le début dans un **clone** du dépôt du cours — il n'y a pas de
 dépôt séparé « à vous ». Ce module regarde ce que git voit dans **ce clone-là**, sans
@@ -168,8 +213,8 @@ head / tail    voir le début / la fin
 wc -l          compter les lignes
 tail -n +2 f | wc -l     compter les mesures (sans l'en-tête)
 grep "^texte," fichier   chercher "texte" en début de ligne
-find . -name "*.csv"     retrouver des fichiers
 sort -t, -k1,1n fichier  trier un CSV numériquement sur la 1re colonne
+awk -F, '$2>N' fichier   filtrer sur la 2e colonne (toujours après tail -n +2 !)
 Tab   complète    ↑   commande précédente    Ctrl+C   interrompt
 
 git status              état du dépôt (modifié / ajouté / non suivi)

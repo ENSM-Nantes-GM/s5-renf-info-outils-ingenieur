@@ -109,19 +109,21 @@ seul le bloc 4 change de jeu de données (Poiseuille, ParaView).
 **Segment / timing** : Présentation du programme (5 min)
 
 **Contenu affiché** :
-Comment c'est noté
+Comment c'est noté — facultative ici, ça compte dans la suite
 | Livrable | Bloc | Poids |
 |---|---|---|
 | Bloc de vérification d'installation | B1 | présence |
-| Valeur retrouvée + commande (Q1-Q2) | B2 | 15 % |
+| Progression à tiroirs, niveaux 1-3 (socle) | B2 | 15 % |
 | Exercice git (commits, .gitignore) | B2 | 10 % |
 | Script moyenne/extremum/P÷V³ | B3 | 25 % |
 | Figure P(V) exportée + commentaire | B3 | 25 % |
 | Clone à jour + capture ParaView | B4 | 25 % |
 
 **Notes d'orateur** :
-Travail en binôme, les deux noms sur chaque livrable, tout dans `rendus/` du même clone
-— pas de dépôt séparé par binôme (voir bloc 2, module git).
+Cette note ne compte pas dans cette UE. Le niveau qu'elle mesure, lui, compte dans la
+suite — d'où le tableau chiffré malgré tout. Travail en binôme, les deux noms sur chaque
+livrable, tout dans `rendus/` du même clone — pas de dépôt séparé par binôme (voir
+bloc 2, module git). Le niveau 4 du bloc 2 (bonus) ne pèse rien dans ce tableau, exprès.
 
 ---
 
