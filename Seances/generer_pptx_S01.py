@@ -20,11 +20,18 @@ indépendante de la profondeur du dépôt (voir ci-dessous).
    pip install python-pptx pillow
    python3 Seances/generer_pptx_S<NN>.py
    ```
-   Produit `Seances/S<NN>.pptx` (16:9, notes de l'orateur). Renommez la constante `OUT`
-   ci-dessous si vous voulez un nom de sortie différent (ex. `S01_Introduction.pptx`).
+   Produit DEUX fichiers (LOT B, audit charte 11/09) :
+   - `Seances/S<NN>.pptx` — **exemplaire Vega**, sans aucune part `notesSlide`. C'est
+     celui qu'on dépose sur Vega ou qu'on projette : les notes d'orateur sont des notes
+     de préparation pour l'enseignant, pas un contenu pour les étudiants qui liraient
+     le deck en dehors de la séance.
+   - `Seances/S<NN>_enseignant.pptx` — même contenu, notes d'orateur incluses. **Jamais
+     déposé sur Vega.**
 4. **Contrôle obligatoire** avant toute livraison :
    `_Setup/verifier_deck.sh Seances/S<NN>.pptx` — rendu en images, à REGARDER, pas
    seulement généré sans erreur (voir JOURNAL.md ENSM-Enseignement, débordements du 28/08).
+   Vérifier aussi l'absence de notes sur l'exemplaire Vega :
+   `unzip -l Seances/S<NN>.pptx | grep notesSlide` doit ne rien renvoyer.
 
 ## Ce qui rend ce script portable (contrairement à generer_pptx_S00.py littéral)
 
@@ -251,7 +258,7 @@ def _notes(slide, text):
     if text:
         slide.notes_slide.notes_text_frame.text = text
 
-def build_slide(prs, s):
+def build_slide(prs, s, avec_notes=True):
     layout = _find_layout(prs, s["disposition"])
     if layout is None:
         sys.exit(f"Diapo « {s['title']} » : disposition « {s['disposition']} » absente du gabarit "
@@ -329,8 +336,20 @@ def build_slide(prs, s):
             sys.exit(f"Diapo « {s['title']} » : crédit déclaré (« {s['credit']} ») mais aucun "
                       f"placeholder CORPS/SOUS-TITRE disponible pour l'afficher dans le gabarit.")
 
-    _notes(slide, s["notes"])
+    if avec_notes:
+        _notes(slide, s["notes"])
     return slide
+
+OUT_ENSEIGNANT = os.path.join(HERE, f"{STEM}_enseignant.pptx")
+
+def _construire(slides, avec_notes):
+    """Presentation() indépendante par exemplaire -- pas de notes_slide créé du tout sur
+    l'exemplaire Vega (pas une suppression après coup : _notes() n'est simplement jamais
+    appelée), donc aucune part `notesSlide` dans le zip, pas seulement un texte vidé."""
+    prs = Presentation(TEMPLATE)
+    for s in slides:
+        build_slide(prs, s, avec_notes=avec_notes)
+    return prs
 
 def build():
     if not os.path.isfile(TEMPLATE):
@@ -341,13 +360,20 @@ def build():
     if not os.path.isfile(SLIDES_MD):
         sys.exit(f"Source introuvable : {SLIDES_MD} — écrivez-la d'abord (une diapo par bloc).")
     slides = parse_slides(SLIDES_MD)
-    prs = Presentation(TEMPLATE)  # dimensions (16:9) et placeholders portés par le gabarit lui-même —
-                                   # aucun calcul de position ici
-    for s in slides:
-        build_slide(prs, s)
-    prs.save(OUT)
-    print(f"OK -> {OUT}  ({len(slides)} diapositives, {prs.slide_width/914400:.3f}x"
-          f"{prs.slide_height/914400:.3f} in)")
+
+    # Exemplaire Vega (défaut, nom court) : AUCUNE part notesSlide -- les notes d'orateur
+    # sont des notes de préparation pour l'enseignant, pas un contenu à donner aux
+    # étudiants qui liraient le deck sur Vega (LOT B, audit charte 11/09).
+    prs_vega = _construire(slides, avec_notes=False)
+    prs_vega.save(OUT)
+
+    # Exemplaire enseignant : notes d'orateur incluses, JAMAIS déposé sur Vega.
+    prs_ens = _construire(slides, avec_notes=True)
+    prs_ens.save(OUT_ENSEIGNANT)
+
+    n_notes = sum(1 for s in slides if s["notes"].strip())
+    print(f"OK -> {OUT}  ({len(slides)} diapositives, Vega -- sans notes d'orateur)")
+    print(f"OK -> {OUT_ENSEIGNANT}  ({n_notes}/{len(slides)} diapositives annotées -- enseignant, jamais sur Vega)")
     print(f"Contrôle obligatoire : _Setup/verifier_deck.sh {OUT}")
 
 if __name__ == "__main__":
