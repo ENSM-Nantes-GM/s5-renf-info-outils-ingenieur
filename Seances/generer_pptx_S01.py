@@ -59,6 +59,7 @@ import os
 import re
 import sys
 from pptx import Presentation
+from pptx.dml.color import RGBColor
 from pptx.enum.shapes import PP_PLACEHOLDER
 from pptx.util import Pt
 
@@ -104,7 +105,16 @@ def _resolve_template():
 TEMPLATE = _resolve_template()
 
 FIELD_NAMES = ["Disposition", "Segment / timing", "Contenu affiché", "Figure(s)", "Crédit",
-               "Notes d'orateur", "Rappel", "Figure commentée", "Comparaison", "Exemple"]
+               "Notes d'orateur", "Rappel", "Figure commentée", "Comparaison", "Exemple", "Progression"]
+
+# Charte ENSM (LOT F, audit charte 12/09) -- couleurs des cartes/pastilles de la disposition
+# `Progression`. Reprises telles quelles de `_Setup/generer_gabarit_ENSM_cours.py`, pas
+# redéfinies indépendamment -- une seule source pour ces sept couleurs serait préférable,
+# mais MODELE_generer_pptx_seance.py doit rester exécutable seul (copié dans un dépôt de
+# cours sans le reste de _Setup), donc dupliquées ici à l'identique plutôt qu'importées.
+_MARINE = RGBColor(0x1A, 0x34, 0x6D)
+_CORAIL = RGBColor(0xEB, 0x56, 0x00)
+_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
 # ---- Parsing de <STEM>_Slides.md --------------------------------------------------------------------
 
@@ -147,6 +157,7 @@ def parse_slides(path):
             "figure_commentee": "\n".join(fields["Figure commentée"]).strip("\n"),
             "comparaison": "\n".join(fields["Comparaison"]).strip("\n"),
             "exemple": "\n".join(fields["Exemple"]).strip("\n"),
+            "progression": "\n".join(fields["Progression"]).strip("\n"),
         }
         slides.append(slide)
     return slides
@@ -180,6 +191,37 @@ def _parse_comparaison(text):
             b_body = (b_body + "\n" + line).strip("\n") if b_body else line
     return a_head, a_body.strip(), b_head, b_body.strip()
 
+def _parse_progression(text):
+    """Découpe le champ `**Progression** :` — `actif: <n>`, jusqu'à 4 cartes `<n> — titre` suivies de
+    leur description, et `liaison: <texte>`. Format choisi pour rester lisible en Markdown brut, sur le
+    modèle de `_parse_comparaison` (LOT F, audit charte 12/09)."""
+    actif = None
+    liaison = ""
+    cards = []
+    current_title = None
+    current_desc = []
+    for raw in text.split("\n"):
+        line = raw.strip()
+        m_actif = re.match(r"^actif\s*:\s*(\d+)\s*$", line, re.IGNORECASE)
+        m_liaison = re.match(r"^liaison\s*:\s*(.*)$", line, re.IGNORECASE)
+        m_card = re.match(r"^(\d+)\s*—\s*(.*)$", line)
+        if m_actif:
+            actif = int(m_actif.group(1))
+        elif m_liaison:
+            if current_title is not None:
+                cards.append((current_title, "\n".join(current_desc).strip()))
+                current_title, current_desc = None, []
+            liaison = m_liaison.group(1).strip()
+        elif m_card:
+            if current_title is not None:
+                cards.append((current_title, "\n".join(current_desc).strip()))
+            current_title, current_desc = m_card.group(2).strip(), []
+        elif current_title is not None and line:
+            current_desc.append(line)
+    if current_title is not None:
+        cards.append((current_title, "\n".join(current_desc).strip()))
+    return actif, cards[:4], liaison
+
 def _parse_table(body_text):
     """Parse un tableau Markdown en liste de lignes (chaque ligne = liste de cellules)."""
     rows = []
@@ -203,6 +245,12 @@ def _find_layout(prs, name):
 
 def _placeholders_by_type(slide, ph_type):
     return [ph for ph in slide.placeholders if ph.placeholder_format.type == ph_type]
+
+def _ph_by_idx(slide, idx):
+    for ph in slide.placeholders:
+        if ph.placeholder_format.idx == idx:
+            return ph
+    return None
 
 def _fill_text(ph, text):
     ph.text_frame.text = text
@@ -307,6 +355,51 @@ def build_slide(prs, s, avec_notes=True):
             _fill_text(titles[0], body_lines[0])
         if bodies:
             _fill_text(bodies[0], s["exemple"])
+    elif disp_lower == "progression":
+        # Contrat LOT F (audit charte 12/09) : 4 couples carte(idx 10-13)/pastille(idx 20-23) à
+        # géométrie FIXE (posée par le gabarit, jamais recalculée ici) + 1 ligne de liaison (idx 14).
+        # Seuls la carte et la pastille de l'index `actif` reçoivent un remplissage -- exception bornée
+        # au §4 de la consigne, voir docstring de `make_placeholder` dans generer_gabarit_ENSM_cours.py.
+        if titles and body_lines:
+            _fill_text(titles[0], body_lines[0])
+        actif, cards, liaison = _parse_progression(s["progression"])
+        for i in range(4):
+            card_ph = _ph_by_idx(slide, 10 + i)
+            pastille_ph = _ph_by_idx(slide, 20 + i)
+            if i < len(cards):
+                titre_i, desc_i = cards[i]
+                _fill_text(card_ph, f"{titre_i}\n{desc_i}" if desc_i else titre_i)
+                _fill_text(pastille_ph, str(i + 1))
+                if actif == i + 1:
+                    card_ph.fill.solid(); card_ph.fill.fore_color.rgb = _MARINE
+                    for para in card_ph.text_frame.paragraphs:
+                        for run in para.runs:
+                            run.font.color.rgb = _WHITE
+                    pastille_ph.fill.solid(); pastille_ph.fill.fore_color.rgb = _CORAIL
+            else:
+                # Moins de 4 séances dans cette source (ex. TD-Helice-Marine, 3 séances) : le couple
+                # inutilisé se NEUTRALISE, jamais ne se retire -- géométrie des autres cartes inchangée
+                # (pas de recentrage/redimensionnement, réserve du §3 de la consigne LOT F). PAS
+                # `_remove_placeholder` ici : constaté à l'écran (LOT F, pas au XML seul) qu'un
+                # placeholder ABSENT de la diapositive fait retomber LibreOffice sur le rendu du
+                # placeholder de la DISPOSITION -- texte d'invite ("Séance 4 — intitulé...") et fond
+                # compris, SUPERPOSÉ à toute tentative de contenu propre à la diapositive. Repli sûr
+                # pour PIC/TBL ailleurs dans ce fichier uniquement parce que leur texte d'invite de
+                # disposition est vide ; ici il ne l'est pas (LAYOUTS, generer_gabarit_ENSM_cours.py).
+                # PAS `fill.background()` (`<a:noFill/>`) non plus, en dépit des apparences : constaté
+                # à l'écran que `noFill` déclenche EXACTEMENT le même repli de superposition sur un
+                # placeholder qui porte un `prstGeom` personnalisé (roundRect/ellipse) -- deux voies
+                # différentes vers le même défaut LibreOffice, isolées l'une de l'autre par test. Seul
+                # un remplissage SOLIDE (blanc, confondu avec le fond de la diapositive) laisse
+                # LibreOffice utiliser le contenu de LA diapositive sans repli : c'est la même famille
+                # d'opération que le remplissage MARINE de la carte active, jamais une géométrie.
+                _fill_text(card_ph, "")
+                card_ph.fill.solid(); card_ph.fill.fore_color.rgb = _WHITE
+                _fill_text(pastille_ph, "")
+                pastille_ph.fill.solid(); pastille_ph.fill.fore_color.rgb = _WHITE
+        liaison_ph = _ph_by_idx(slide, 14)
+        if liaison_ph is not None:
+            _fill_text(liaison_ph, liaison)
     else:
         if titles and body_lines:
             _fill_text(titles[0], body_lines[0])

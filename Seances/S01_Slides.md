@@ -85,7 +85,34 @@ au bloc 3, avec `numpy.polyfit`, personne ne la leur montre avant.
 
 ---
 
-## Diapo 5 — Tableau : les quatre blocs
+## Diapo 5 — Progression : quatre séances, un seul fil
+**Disposition** : Progression
+**Segment / timing** : transition (suite)
+
+**Contenu affiché** :
+Quatre séances, un seul fil
+
+**Progression** :
+actif: 1
+1 — Environnement
+WSL, Ubuntu, VS Code, script d'installation
+2 — Shell & Git
+Commandes Unix sur le vrai CSV, premiers pas git
+3 — Python
+Lire, calculer, tracer, la loi en cube par le calcul
+4 — ParaView
+Ouvrir, colorer, filtrer, exporter un fichier 3D
+liaison: Les quatre blocs travaillent la même donnée, un relevé d'essais de vitesse.
+
+**Notes d'orateur** :
+Reprise de la diapositive que l'enseignant avait collée à la main en séance (perdue à la
+régénération du LOT D, absente de la source à l'époque) — désormais produite par la
+chaîne, `actif: 1` puisqu'on ouvre le bloc 1. Les séances suivantes reprendront cette
+même diapositive avec `actif: 2`, `3`, `4`, repère déplacé.
+
+---
+
+## Diapo 6 — Tableau : les quatre blocs
 **Disposition** : Tableau
 **Segment / timing** : Présentation du programme (10 min)
 
@@ -104,7 +131,7 @@ seul le bloc 4 change de jeu de données (Poiseuille, ParaView).
 
 ---
 
-## Diapo 6 — Tableau : évaluation
+## Diapo 7 — Tableau : évaluation
 **Disposition** : Tableau
 **Segment / timing** : Présentation du programme (5 min)
 
@@ -127,7 +154,7 @@ bloc 2, module git). Le niveau 4 du bloc 2 (bonus) ne pèse rien dans ce tableau
 
 ---
 
-## Diapo 7 — Section : bloc 1, l'environnement
+## Diapo 8 — Section : bloc 1, l'environnement
 **Disposition** : Section
 **Segment / timing** : transition vers le bloc 1
 
@@ -139,7 +166,7 @@ Bloc 1 — Environnement
 
 ---
 
-## Diapo 8 — Rappel : objectif de la séance
+## Diapo 9 — Rappel : objectif de la séance
 **Disposition** : Rappel
 **Segment / timing** : Bloc 1 (2 h)
 
@@ -152,7 +179,7 @@ Le repère de module (bodies[1]) est rempli automatiquement depuis le Segment/ti
 
 ---
 
-## Diapo 9 — Tableau : ce qu'il faut sur chaque machine
+## Diapo 10 — Tableau : ce qu'il faut sur chaque machine
 **Disposition** : Tableau
 **Segment / timing** : Bloc 1, avant de lancer le script
 
@@ -172,7 +199,7 @@ séance possible. Détail pas à pas si besoin : `docs/00_PRE-VOL_Installation.m
 
 ---
 
-## Diapo 10 — Corps : le script, étape par étape
+## Diapo 11 — Corps : le script, étape par étape
 **Disposition** : Corps
 **Segment / timing** : Bloc 1, 0h00-0h05
 
@@ -193,7 +220,7 @@ prévu dans le minutage (diapo suivante), pas subi.
 
 ---
 
-## Diapo 11 — Rappel : le redémarrage
+## Diapo 12 — Rappel : le redémarrage
 **Disposition** : Rappel
 **Segment / timing** : Bloc 1, 0h05-1h00 (le point de rupture)
 
@@ -209,7 +236,7 @@ le binôme avance déjà. Présenter le fil conducteur pendant l'attente (déjà
 
 ---
 
-## Diapo 12 — Corps : si ça bloque
+## Diapo 13 — Corps : si ça bloque
 **Disposition** : Corps
 **Segment / timing** : Bloc 1, en cas de blocage
 
@@ -228,7 +255,7 @@ même script, même page de dépannage — pas bloquant sur le moment.
 
 ---
 
-## Diapo 13 — Clôture
+## Diapo 14 — Clôture
 **Disposition** : Cloture
 **Segment / timing** : Bilan (2 h)
 
