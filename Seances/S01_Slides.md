@@ -170,6 +170,9 @@ Bloc 1 — Environnement
 **Disposition** : Rappel
 **Segment / timing** : Bloc 1 (2 h)
 
+**Contenu affiché** :
+Objectif de la séance
+
 **Rappel** :
 À la fin des 2 h : chaque binôme a une machine qui marche et sait où vivent ses
 fichiers. Pas de commandes Unix ici — c'est le bloc 2.
@@ -223,6 +226,9 @@ prévu dans le minutage (diapo suivante), pas subi.
 ## Diapo 12 — Rappel : le redémarrage
 **Disposition** : Rappel
 **Segment / timing** : Bloc 1, 0h05-1h00 (le point de rupture)
+
+**Contenu affiché** :
+Le redémarrage
 
 **Rappel** :
 Si WSL n'était pas installé, le script s'arrête après `wsl --install` et demande un
