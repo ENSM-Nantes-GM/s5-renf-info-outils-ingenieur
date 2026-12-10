@@ -29,6 +29,7 @@ copies/
 # Seances/S<NN>_Slides.md + Seances/generer_pptx_S<NN>.py (suivis, eux).
 Seances/*.pptx
 Seances/*.docx
+Seances/*.pdf
 # Rendu PNG/PDF de contrôle d'un deck (_Setup/verifier_deck.sh) -- jamais versionné
 **/_rendu/
 
