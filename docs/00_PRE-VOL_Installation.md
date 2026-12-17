@@ -99,7 +99,7 @@ Dans le terminal Ubuntu :
 
 ```bash
 cd ~
-git clone https://github.com/ChrisVhk/Informatique-Appliquee-S5.git
+git clone https://github.com/ENSM-Nantes-GM/s5-renf-info-outils-ingenieur.git Informatique-Appliquee-S5
 cd Informatique-Appliquee-S5
 code .
 ```

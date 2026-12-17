@@ -20,7 +20,7 @@
 
 $ErrorActionPreference = "Stop"
 $DISTRO    = "Ubuntu-24.04"
-$REPO_URL  = "https://github.com/ChrisVhk/Informatique-Appliquee-S5.git"
+$REPO_URL  = "https://github.com/ENSM-Nantes-GM/s5-renf-info-outils-ingenieur.git"
 $REPO_NAME = "Informatique-Appliquee-S5"
 
 function Write-Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
